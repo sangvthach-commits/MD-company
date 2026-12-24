@@ -1,0 +1,90 @@
+{
+  "trang": {
+    "tieuDe": "MD AUTOBOT, nhóm nghiên cứu robot tự hành AMR",
+    "moTa": "Nhóm sinh viên MD AUTOBOT nghiên cứu MD BOT V1, robot tự hành chở hàng trong kho. Xoay thử robot 3D và chơi thử kho hàng mini ngay trên trang.",
+    "diaChi": ""
+  },
+  "moDau": {
+    "tieuDe": "Robot chở hàng\ntự tìm đường\ntrong kho",
+    "loiDan": "MD BOT V1 là mẫu robot tự hành (AMR) mà nhóm MD AUTOBOT đang phát triển để chuyển hàng trong kho.",
+    "trangThai": "Đề tài đang nghiên cứu, 2026–2027"
+  },
+  "viSao": {
+    "tieuDe": "Kho nhỏ cũng cần robot",
+    "doan": [
+      "Kho hàng vừa và nhỏ vẫn khó tiếp cận robot tự hành, vì chi phí cao và phải sửa lại mặt bằng.",
+      "Nhóm hướng tới một robot có chi phí hợp lý, tự nhìn đường mà đi, không cần dán vạch dẫn cố định trên sàn."
+    ]
+  },
+  "matSan": {
+    "cau": "Robot nhỏ đang chạy trên trang này cũng tự tìm đường: nó coi mỗi khối chữ là một kệ hàng và tính lối đi giữa các kệ. Đây là minh họa trên trình duyệt, không phải phần mềm của robot thật.",
+    "nut": "Xem trang như robot thấy",
+    "nutTat": "Trở lại bình thường"
+  },
+  "robot": {
+    "tieuDe": "Bên trong MD BOT V1",
+    "loiDan": "Robot chui vào gầm kệ, nâng cả kệ lên rồi chở đi. Chạm vào tên linh kiện để xem nó nằm ở đâu, kéo robot để xoay.",
+    "ghiChu": "Mô hình minh họa, dựng theo bản vẽ của nhóm.",
+    "linhKien": [
+      { "ma": "pi", "ten": "Raspberry Pi 4, 4 GB", "congDung": "Bộ xử lý chính." },
+      { "ma": "stm", "ten": "STM32F103C8T6", "congDung": "Vi điều khiển, ra lệnh cho phần chuyển động." },
+      { "ma": "lidar", "ten": "RPLIDAR A1M8", "congDung": "Cảm biến quét xung quanh 360°." },
+      { "ma": "camera", "ten": "Webcam Logitech 720p", "congDung": "Camera, dự kiến dùng để nhận diện vật thể và mã QR." },
+      { "ma": "driver", "ten": "Ruwin RM570", "congDung": "Mạch điều khiển động cơ." },
+      { "ma": "motor", "ten": "RW57STH56-3004A", "congDung": "Động cơ bước, làm quay bánh xe." }
+    ]
+  },
+  "chucNang": {
+    "tieuDe": "Bốn việc robot cần tự làm được",
+    "loiDan": "Đây là mục tiêu của đề tài, nhóm đang phát triển từng phần.",
+    "muc": [
+      { "ma": "dinh-vi", "ten": "Biết mình đang ở đâu", "moTa": "Tự định vị trong kho khi di chuyển." },
+      { "ma": "quet", "ten": "Vẽ được sơ đồ kho", "moTa": "Quét xung quanh rồi dựng thành bản đồ." },
+      { "ma": "duong", "ten": "Tìm đường và né vật cản", "moTa": "Chọn đường đi, đổi đường khi có thứ chắn ngang." },
+      { "ma": "cho", "ten": "Chở hàng tới nơi", "moTa": "Nâng kệ hàng và đưa đến điểm giao." }
+    ]
+  },
+  "kho": {
+    "tieuDe": "Một kho, nhiều robot",
+    "loiDan": "Robot chui xuống gầm kệ, nâng cả kệ mang tới trạm lấy hàng, rồi trả kệ về chỗ cũ. Các robot tự nhường đường để không chạm nhau.",
+    "ghiChu": "Mô phỏng trên trình duyệt để hình dung hướng nhiều robot phối hợp mà nhóm muốn phát triển. Đây không phải phần mềm của robot thật."
+  },
+  "huongPhatTrien": {
+    "tieuDe": "Sau phiên bản đầu tiên",
+    "muc": [
+      { "ten": "Nhiều robot phối hợp", "moTa": "Chia việc và nhường đường cho nhau trong cùng một kho." },
+      { "ten": "Học tăng cường sâu", "moTa": "Nghiên cứu Deep Reinforcement Learning để robot học cách sắp xếp hàng hóa." },
+      { "ten": "Tự về trạm sạc", "moTa": "Tự quay về sạc khi sắp hết pin." }
+    ]
+  },
+  "loTrinh": {
+    "tieuDe": "Bảy tháng, năm giai đoạn",
+    "muc": [
+      { "ten": "Tổng quan", "moTa": "Tìm hiểu robot AMR và bài toán sắp xếp hàng hóa." },
+      { "ten": "Điều khiển và xử lý dữ liệu", "moTa": "Xây dựng phần điều khiển và xử lý dữ liệu cảm biến." },
+      { "ten": "Thiết kế robot và trạm sạc", "moTa": "Thiết kế phần cơ khí, phần điện và trạm sạc." },
+      { "ten": "Mô phỏng", "moTa": "Chạy thử trong môi trường mô phỏng trước." },
+      { "ten": "Thử nghiệm và đánh giá", "moTa": "Thử trên robot, đo và đánh giá kết quả." }
+    ]
+  },
+  "nhom": {
+    "tieuDe": "Nhóm MD AUTOBOT",
+    "loiDan": "Sinh viên lớp 24DT1, bộ môn Điện tử Viễn thông.",
+    "thanhVien": [
+      { "ten": "Đỗ Tiến Sang", "vaiTro": "Chủ nhiệm đề tài", "anh": "tien-sang.jpg" },
+      { "ten": "Nguyễn Đình Anh Quân", "vaiTro": "Thành viên", "anh": "anh-quan.jpg" },
+      { "ten": "Nguyễn Xuân Lâm", "vaiTro": "Thành viên", "anh": "" },
+      { "ten": "Nguyễn Trung Quân", "vaiTro": "Thành viên", "anh": "" }
+    ],
+    "huongDan": { "ten": "ThS. Phạm Văn Phát", "vaiTro": "Giảng viên hướng dẫn", "anh": "" }
+  },
+  "lienHe": {
+    "tieuDe": "Trao đổi với nhóm",
+    "loiDan": "Nhóm sẵn sàng trao đổi với thầy cô, doanh nghiệp và các bạn sinh viên quan tâm.",
+    "donVi": ["Khoa Điện - Điện tử", "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng"]
+  },
+  "xacNhanTruocKhiDang": {
+    "banVeRobotLaCuaNhom": true,
+    "moiNguoiDongYDuaTenVaAnh": true
+  }
+}

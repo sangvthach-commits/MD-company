@@ -1,0 +1,23 @@
+{
+  "name": "md-autobot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang giới thiệu nhóm MD AUTOBOT và robot AMR",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "xem": "node cong-cu/may-chu.mjs",
+    "dung": "node cong-cu/dung.mjs",
+    "dang": "node cong-cu/dung.mjs --dang",
+    "thu": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@expo-google-fonts/be-vietnam-pro": "0.4.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0"
+  }
+}

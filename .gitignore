@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-tam-*/
+.tam/
+*.log
+.DS_Store
+Thumbs.db
+so-do/lh-*.json
