@@ -58,8 +58,8 @@ html:not(.co-js) [data-lam],.khong-3d [data-lam]{display:none}
 /* 1. Mở đầu: mặt sàn xanh, robot thật to */
 .mo-dau{padding:0;overflow:clip}
 .mo-dau .khuon{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,58rem);padding-top:5rem;padding-bottom:clamp(2rem,4.5vw,3.6rem)}
-/* robot đứng giữa, to hết phần chiều cao mà dòng chỉ dẫn và khối chữ để lại */
-.mo-dau .robot3d{width:min(100%,max(21rem,calc((min(100svh,58rem) - 9rem - var(--chu))*1.25)));margin:auto auto 8.4rem;--chu:calc(8.4rem + clamp(2.3rem,4.4vw,4.4rem)*3.3)}
+/* robot đứng giữa, to hết phần chiều cao mà tên linh kiện và khối chữ để lại */
+.mo-dau .robot3d{width:min(100%,max(21rem,calc((min(100svh,58rem) - 9rem - var(--chu))*1.25)));margin:auto auto 7rem;--chu:calc(7rem + clamp(2.3rem,4.4vw,4.4rem)*3.3)}
 .the-ten{position:absolute;top:calc(100% + .5rem);left:50%;translate:-50%;width:min(30rem,100vw - 2*var(--le));min-height:3.2em;text-align:center;text-wrap:balance}
 .mo-dau .loi{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 3rem}
 .mo-dau .loi h1{flex:none}
@@ -201,7 +201,7 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 html:not(.co-js) .dau{position:absolute}
 html:not(.co-js) nav{font-size:.8rem;gap:.6rem;flex-wrap:wrap}
 .mo-dau .khuon{min-height:min(100svh,50rem);padding-top:4rem;padding-bottom:2.2rem}
-.mo-dau .robot3d{width:calc(100% + 2*var(--le));margin:auto calc(var(--le)*-1) 8rem}
+.mo-dau .robot3d{width:calc(100% + 2*var(--le));margin:auto calc(var(--le)*-1) 7rem}
 .mo-dau .loi{display:block;padding-right:var(--lan)}
 /* chữ co theo bề ngang để tiêu đề luôn đủ ba dòng như đã đặt */
 .mo-dau h1{font-size:min(2.3rem,calc((100vw - 5.7rem)/8.4))}

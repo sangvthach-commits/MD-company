@@ -63,7 +63,7 @@ Mỗi cách được đóng gói thử và đo dung lượng sau khi nén (brotl
 
 Thanh trên cùng: logo, Robot, Kho mini, Lộ trình, Nhóm, Liên hệ.
 
-1. **Mở đầu, sàn xanh.** Robot 3D lớn đứng giữa, vỏ trắng, đang chở thùng hàng. Không có nút: bấm vào robot thì lần lượt mở vỏ xem bên trong, hạ hàng, nâng hàng; một dòng chỉ dẫn ngắn dưới robot đổi theo. Câu giới thiệu nằm góc dưới bên trái. Vạch đường trắng chạy từ gầm robot xuống phần dưới.
+1. **Mở đầu, sàn xanh.** Robot 3D lớn đứng giữa, vỏ trắng, đang chở thùng hàng. Không có nút: bấm vào robot thì lần lượt mở vỏ xem bên trong, hạ hàng, nâng hàng. Không ghi chú; tên linh kiện chỉ hiện khi bấm chấm tròn. Câu giới thiệu nằm góc dưới bên trái. Vạch đường trắng chạy từ gầm robot xuống phần dưới.
 2. **Vì sao.** Đoạn chữ lớn, lệch trái, chừa lối đi bên phải.
 3. **Bên trong robot.** Bảng 6 linh kiện, bấm vào dòng nào thì robot chỉ đúng chỗ đó.
 4. **Bốn chức năng mục tiêu.** Bốn khối đặt so le như kệ trong kho, robot luồn qua giữa.

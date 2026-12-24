@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { docNoiDung } from '../cong-cu/noi-dung.mjs';
 import { taoTrang } from '../src/trang.mjs';
 import { banThieu } from './ban-thieu.mjs';
@@ -77,8 +78,9 @@ test('trang biết có JavaScript trước khi vẽ lần đầu, để nút ở
   assert.ok(dau.includes(`script-src 'self' 'sha256-${createHash('sha256').update(ma).digest('base64')}'`));
 });
 
-test('màn hình đầu không có nút, chỉ có robot và chỗ hiện lời chỉ dẫn', () => {
+test('màn hình đầu không có nút, không có dòng ghi chú; chỗ tên linh kiện để trống tới khi bấm chấm', () => {
   const dau = tao().match(/<section class="mo-dau[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(dau, /<button|<a /);
-  assert.match(dau, /class="robot3d"[\s\S]*class="the-ten"[^>]*aria-live/);
+  assert.match(dau, /<p class="the-ten" aria-live="polite"><\/p>/);
+  assert.doesNotMatch(readFileSync('src/robot/robot3d.js', 'utf8'), /Bấm (vào robot|chấm)/);
 });

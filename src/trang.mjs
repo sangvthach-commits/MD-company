@@ -44,7 +44,7 @@ ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href=
 </div></header>
 <main id="noi-dung" tabindex="-1">
 <section class="mo-dau xanh" id="dau-trang"><div class="khuon">
-<div class="robot3d" id="robot-khung" data-san="nang"><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="Robot MD BOT V1 nhìn chếch từ phía trước, đang nâng một thùng hàng" fetchpriority="high"><p class="the-ten" data-ke aria-live="polite"></p></div>
+<div class="robot3d" id="robot-khung" data-san="nang"><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="Robot MD BOT V1 nhìn chếch từ phía trước, đang nâng một thùng hàng" fetchpriority="high"><p class="the-ten" aria-live="polite"></p></div>
 <div class="loi">${QUA}<h1 data-ke>${t(n.moDau.tieuDe)}</h1><div class="phu"><p class="dan" data-ke>${t(n.moDau.loiDan)}</p><p class="trang-thai" data-ke>${t(n.moDau.trangThai)}</p></div></div>
 </div></section>
 

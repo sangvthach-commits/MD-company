@@ -3,12 +3,6 @@ import { DIEM } from './bo-phan.js';
 import { DAU, laBam, mayQuay, tienToi, viecKe } from './canh.js';
 import { chieu } from './ma-tran.js';
 
-const GOI_Y = {
-  nang: 'Bấm vào robot để xem bên trong, kéo để xoay',
-  mo: 'Bấm chấm tròn để xem tên, bấm robot để đóng vỏ',
-  '': 'Bấm vào robot để nâng kệ hàng',
-};
-
 const taoTranh = () => {
   const t = document.createElement('canvas');
   t.tabIndex = 0;
@@ -65,7 +59,7 @@ export function gan(khung) {
   vung.classList.toggle('dang-mo', !!gio.mo);
   function chonDiem(ma) {
     chon = ma;
-    if (ten) ten.textContent = GOI_Y[lam];
+    ten?.replaceChildren();
     for (const a of vung.querySelectorAll('[data-chi]')) a.setAttribute('aria-pressed', a.dataset.chi === ma);
     for (const d of diem) {
       d.setAttribute('aria-pressed', d.ma === ma);
