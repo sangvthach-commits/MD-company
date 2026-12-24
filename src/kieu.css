@@ -46,25 +46,28 @@ html:not(.co-js) [data-lam],.khong-3d [data-lam]{display:none}
 /* Robot 3D */
 .robot3d{position:relative;aspect-ratio:5/4}
 .robot3d>img,.robot3d>canvas{position:absolute;inset:0;width:100%;height:100%}
-.robot3d>canvas{opacity:0;touch-action:pan-y;cursor:grab}
+.robot3d>canvas{opacity:0;touch-action:pan-y;cursor:pointer}
 .robot3d>canvas:active{cursor:grabbing}
 .co-3d .robot3d>canvas{opacity:1}
 .co-3d .robot3d>img{visibility:hidden}
-.diem,.the-ten{display:none}
-.co-3d.dang-mo .diem{display:block;position:absolute;left:0;top:0;width:2.75rem;height:2.75rem;margin:-1.375rem;padding:0;border:0;background:none;cursor:pointer}
+.diem{display:none}
+.co-3d.dang-mo .diem{display:block;position:absolute;left:0;top:0;width:2.75rem;height:2.75rem;margin:-1.375rem;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .diem::before{content:"";position:absolute;inset:.95rem;border-radius:50%;background:var(--xanh);box-shadow:0 0 0 3px #fff}
 .diem[aria-pressed=true]::before{inset:.7rem;background:#fff;box-shadow:0 0 0 5px var(--xanh)}
 
 /* 1. Mở đầu: mặt sàn xanh, robot thật to */
 .mo-dau{padding:0;overflow:clip}
 .mo-dau .khuon{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,58rem);padding-top:5rem;padding-bottom:clamp(2rem,4.5vw,3.6rem)}
-.mo-dau .robot3d{position:absolute;right:calc(var(--le)*-.4);top:3.2rem;width:min(61%,calc((min(100svh,58rem) - 7rem)*1.25))}
-.mo-dau .loi{position:relative;z-index:1;pointer-events:none}
-.mo-dau .loi :is(a,button){pointer-events:auto}
-h1{white-space:pre-line;font-size:clamp(2.3rem,4.9vw,4.9rem);line-height:1.1;letter-spacing:-.03em}
-.dan{max-width:29rem;margin:1.5rem 0 1.8rem;font-size:1.125rem}
-.trang-thai{position:absolute;right:var(--le);bottom:clamp(2.6rem,5vw,4.2rem)}
-.mo-dau .qua{right:calc(var(--le) + 24%);bottom:42%}
+/* robot đứng giữa, to hết phần chiều cao mà dòng chỉ dẫn và khối chữ để lại */
+.mo-dau .robot3d{width:min(100%,max(21rem,calc((min(100svh,58rem) - 9rem - var(--chu))*1.25)));margin:auto auto 8.4rem;--chu:calc(8.4rem + clamp(2.3rem,4.4vw,4.4rem)*3.3)}
+.the-ten{position:absolute;top:calc(100% + .5rem);left:50%;translate:-50%;width:min(30rem,100vw - 2*var(--le));min-height:3.2em;text-align:center;text-wrap:balance}
+.mo-dau .loi{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 3rem}
+.mo-dau .loi h1{flex:none}
+.mo-dau .phu{flex:0 1 25rem}
+h1{white-space:pre-line;font-size:clamp(2.3rem,4.4vw,4.4rem);line-height:1.1;letter-spacing:-.03em}
+.dan{max-width:29rem;font-size:1.125rem}
+.trang-thai{margin-top:1rem}
+.mo-dau .qua{right:12%;top:-2.6rem}
 
 .qua{position:absolute;width:0;height:0}
 /* chỗ hẹn cho robot nhỏ, để nó đổi bên và luồn giữa các khối */
@@ -198,15 +201,14 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 html:not(.co-js) .dau{position:absolute}
 html:not(.co-js) nav{font-size:.8rem;gap:.6rem;flex-wrap:wrap}
 .mo-dau .khuon{min-height:min(100svh,50rem);padding-top:4rem;padding-bottom:2.2rem}
-.mo-dau .robot3d{position:relative;right:auto;top:auto;order:-1;width:calc(100% + 2*var(--le));margin:auto calc(var(--le)*-1)}
-.mo-dau .loi{padding-right:var(--lan)}
+.mo-dau .robot3d{width:calc(100% + 2*var(--le));margin:auto calc(var(--le)*-1) 8rem}
+.mo-dau .loi{display:block;padding-right:var(--lan)}
 /* chữ co theo bề ngang để tiêu đề luôn đủ ba dòng như đã đặt */
 .mo-dau h1{font-size:min(2.3rem,calc((100vw - 5.7rem)/8.4))}
 /* giữ chỗ 4 dòng: phông thay thế có thể xuống dòng khác phông thật */
-.mo-dau .loi h1+p{min-height:4lh}
+.mo-dau .dan{min-height:4lh}
 .dan{margin:1rem 0 1.3rem;font-size:1.05rem}
-.trang-thai{position:static;margin-top:1.4rem;font-size:.95rem;padding-right:var(--lan)}
-.mo-dau .qua{right:46%;bottom:auto;top:38%}
+.trang-thai{margin-top:1.4rem;font-size:.95rem}
 /* mỗi phần chừa một lối cho robot, đổi bên theo từng phần */
 .vi-sao .khuon,.phan-viec .khuon,.phan-lo-trinh .khuon{padding-left:calc(var(--le) + var(--lan))}
 :is(.phan-nhom,.lien-he) .khuon{padding-right:calc(var(--le) + var(--lan))}

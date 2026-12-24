@@ -13,7 +13,7 @@ const DIEM_ANH = `#version 300 es
 precision highp float;in vec3 N,W;in vec4 C;uniform vec3 E,L;uniform vec2 T,S;out vec4 o;
 float bong(vec2 b,float s){vec2 q=smoothstep(-s,s,b-abs(W.xz));return q.x*q.y;}
 void main(){
-if(T.y>.5){float d=length(W.xz)/9.,a=1.-(1.-.5*S.x*bong(vec2(3.1,2.4),.7))*(1.-.34*S.y*bong(vec2(4.1,2.6),1.5));
+if(T.y>.5){float d=length(W.xz)/5.2,a=1.-(1.-.5*S.x*bong(vec2(3.1,2.4),.7))*(1.-.34*S.y*bong(vec2(4.1,2.6),1.5));
 float g=.16*pow(max(0.,1.-d),2.);o=vec4(vec3(g*(1.-a))+vec3(0,.03,.1)*a,a+g*(1.-a));return;}
 vec3 n=normalize(N),v=normalize(E-W),h=normalize(L+v);
 float k=max(dot(n,L),0.),f=pow(1.-max(dot(n,v),0.),4.);

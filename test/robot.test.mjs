@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chieu, dich, nhan, nhin, phoiCanh, xoayZ } from '../src/robot/ma-tran.js';
 import { dia, hop } from '../src/robot/hinh-khoi.js';
-import { GOC_NHIN, khoangCachVua, KHUNG, matNhin, tienToi } from '../src/robot/canh.js';
+import { DAU, GOC_NHIN, khoangCachVua, KHUNG, matNhin, mayQuay, tienToi, viecKe, laBam } from '../src/robot/canh.js';
 import { DIEM, boPhan, tuThe } from '../src/robot/bo-phan.js';
 
 test('ma trận: dịch, xoay, nhân đúng thứ tự', () => {
@@ -72,4 +72,22 @@ test('các bộ phận nằm trong khung nhìn; mâm nâng đội đúng mặt b
   assert.ok(cao(b.vo, tuThe(0, 1).vo).lo > cao(b.day, 0).hi + .8);
   assert.deepEqual(Object.keys(DIEM).sort(), ['camera', 'driver', 'lidar', 'motor', 'pi', 'stm']);
   for (const m of Object.values(b)) assert.ok(m.v.length % 10 === 0 && m.v.length / 10 < 65536 && m.i.every((i) => i < m.v.length / 10));
+});
+
+test('bấm vào robot thì lần lượt: xem bên trong, hạ hàng, nâng hàng', () => {
+  assert.equal(viecKe('nang'), 'mo');
+  assert.equal(viecKe('mo'), '');
+  assert.equal(viecKe(''), 'nang');
+});
+test('kéo để xoay không bị tính là bấm, tay run nhẹ vẫn là bấm', () => {
+  assert.ok(laBam([100, 100], [104, 103]));
+  assert.ok(!laBam([100, 100], [112, 100]));
+  assert.ok(!laBam([100, 100], [100, 91]));
+});
+test('mở vỏ trên điện thoại: các chấm linh kiện đủ xa nhau để ngón tay chạm trúng', () => {
+  const { V } = mayQuay({ mo: 1, ...DAU }, 1.25), p = Object.entries(DIEM).map(([ma, d]) => [ma, chieu(V, d)]);
+  for (const [a, m] of p) for (const [b, n] of p) if (a < b) {
+    const xa = Math.hypot((m[0] - n[0]) * 390 / 2, (m[1] - n[1]) * 312 / 2);
+    assert.ok(xa >= 24, `${a} và ${b} cách ${xa.toFixed(1)} điểm ảnh`);
+  }
 });

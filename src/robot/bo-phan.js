@@ -70,4 +70,4 @@ export function tuThe(nang, mo) {
   return { vo, mam, ke: Math.max(0, mam + .06 - vo - DAY_BAN), goc: Math.asin(h / DAI_TAY), tayY: DAY_XEP + h / 2 + vo };
 }
 // Chỗ đặt nút chạm của từng linh kiện khi mở vỏ (camera nằm trên vỏ nên đã cộng độ nâng vỏ).
-export const DIEM = { pi: [-.25, 1.03, -1.65], stm: [.05, 1.02, 0], lidar: [0, 1.48, 1.6], camera: [.56, 3.57, 2.56], driver: [1.6, 1.36, -1.6], motor: [-1.45, 1.7, 0] };
+export const DIEM = { pi: [-.25, 1.03, -1.65], stm: [.05, 1.02, 0], lidar: [0, 1.48, 1.6], camera: [.56, 3.57, 2.56], driver: [1.6, 1.36, -1.6], motor: [1.45, 1.7, 0] };

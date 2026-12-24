@@ -44,10 +44,8 @@ ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href=
 </div></header>
 <main id="noi-dung" tabindex="-1">
 <section class="mo-dau xanh" id="dau-trang"><div class="khuon">
-<div class="loi"><h1 data-ke>${t(n.moDau.tieuDe)}</h1><p class="dan" data-ke>${t(n.moDau.loiDan)}</p>
-<p class="lam" data-ke><button class="nut" type="button" data-lam="nang" aria-pressed="true">Nâng hàng</button><a href="#robot">Xem bên trong robot</a></p></div>
-<div class="robot3d" id="robot-khung"><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="Robot MD BOT V1 nhìn chếch từ phía trước, đang nâng một thùng hàng" fetchpriority="high"></div>
-<p class="trang-thai" data-ke>${t(n.moDau.trangThai)}</p>${QUA}
+<div class="robot3d" id="robot-khung" data-san="nang"><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="Robot MD BOT V1 nhìn chếch từ phía trước, đang nâng một thùng hàng" fetchpriority="high"><p class="the-ten" data-ke aria-live="polite"></p></div>
+<div class="loi">${QUA}<h1 data-ke>${t(n.moDau.tieuDe)}</h1><div class="phu"><p class="dan" data-ke>${t(n.moDau.loiDan)}</p><p class="trang-thai" data-ke>${t(n.moDau.trangThai)}</p></div></div>
 </div></section>
 
 <section class="vi-sao"><div class="khuon"><h2 data-ke>${t(n.viSao.tieuDe)}</h2>
@@ -56,7 +54,7 @@ ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href=
 <button class="nut" type="button" id="nut-mat-san" aria-pressed="false" data-tat="${t(n.matSan.nutTat)}" hidden>${t(n.matSan.nut)}</button></div></div></section>
 
 <section class="phan-robot" id="robot"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.robot.tieuDe)}</h2><p>${t(n.robot.loiDan)}</p></div>
-<div class="robot3d" id="robot-trong" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="Robot MD BOT V1 khi mở vỏ, thấy bánh xe, mạch và cảm biến bên trong" loading="lazy"></div>${QUA}
+<div class="robot3d" id="robot-trong" data-san="mo" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="Robot MD BOT V1 khi mở vỏ, thấy bánh xe, mạch và cảm biến bên trong" loading="lazy"></div>${QUA}
 <div class="bang" data-ke="hop"><ul>${n.robot.linhKien.map((l) => `<li><button type="button" data-ma="${t(l.ma)}" data-chi="${t(l.ma)}"><span class="ten">${t(l.ten)}</span><span>${t(l.congDung)}</span></button></li>`).join('')}</ul>
 <p class="lam"><button class="nut" type="button" data-lam="mo" aria-pressed="true">Mở vỏ</button><span class="ghi-chu">${t(n.robot.ghiChu)}</span></p></div></div></section>
 

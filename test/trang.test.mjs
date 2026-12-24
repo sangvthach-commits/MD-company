@@ -76,3 +76,9 @@ test('trang biết có JavaScript trước khi vẽ lần đầu, để nút ở
   // chính sách bảo mật chỉ cho chạy đúng đoạn mã này
   assert.ok(dau.includes(`script-src 'self' 'sha256-${createHash('sha256').update(ma).digest('base64')}'`));
 });
+
+test('màn hình đầu không có nút, chỉ có robot và chỗ hiện lời chỉ dẫn', () => {
+  const dau = tao().match(/<section class="mo-dau[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(dau, /<button|<a /);
+  assert.match(dau, /class="robot3d"[\s\S]*class="the-ten"[^>]*aria-live/);
+});

@@ -14,9 +14,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     for ten, lam in [('robot-dau', 'nang'), ('robot-trong', 'mo')]:
         g = b.new_page(viewport={'width': 1000, 'height': 800}, device_scale_factor=2)
-        g.set_content(f'<body style="margin:0"><section><div id="k" style="position:relative;width:1000px;height:800px"></div>'
-                      f'<button data-lam="{lam}" aria-pressed="true"></button></section>{linh_kien}'
-                      '<style>canvas{position:absolute;inset:0;width:100%;height:100%}button,i,.the-ten{display:none!important}</style>')
+        g.set_content(f'<body style="margin:0"><section><div id="k" data-san="{lam}" style="position:relative;width:1000px;height:800px"></div></section>{linh_kien}'
+                      '<style>canvas{position:absolute;inset:0;width:100%;height:100%}button,i{display:none!important}</style>')
         g.add_script_tag(content=ma)
         g.evaluate('R.gan(document.getElementById("k"))')
         g.wait_for_timeout(800)
