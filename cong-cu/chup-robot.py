@@ -12,7 +12,7 @@ ma = subprocess.run('npx esbuild src/robot/robot3d.js --bundle --minify --format
 linh_kien = ''.join(f'<i data-ma="{m}"><b></b><b></b></i>' for m in ['pi', 'stm', 'lidar', 'camera', 'driver', 'motor'])
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-    for ten, lam in [('robot-dau', 'nang'), ('robot-trong', 'mo')]:
+    for ten, lam in [('robot-dau', 'nang'), ('robot-trong', '')]:
         g = b.new_page(viewport={'width': 1000, 'height': 800}, device_scale_factor=2)
         g.set_content(f'<body style="margin:0"><section><div id="k" data-san="{lam}" style="position:relative;width:1000px;height:800px"></div></section>{linh_kien}'
                       '<style>canvas{position:absolute;inset:0;width:100%;height:100%}button,i{display:none!important}</style>')

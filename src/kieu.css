@@ -40,8 +40,6 @@ nav a:hover{text-decoration:underline}
 .xanh .nut{background:none;border-color:#fff;color:#fff}
 @media(hover:hover){.xanh .nut:hover{background:#ffffff24}}
 .xanh .nut[aria-pressed=true]{background:#fff;color:var(--xanh)}
-.lam{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center}
-html:not(.co-js) [data-lam],.khong-3d [data-lam]{display:none}
 
 /* Robot 3D */
 .robot3d{position:relative;aspect-ratio:5/4}
@@ -54,13 +52,42 @@ html:not(.co-js) [data-lam],.khong-3d [data-lam]{display:none}
 .co-3d.dang-mo .diem{display:block;position:absolute;left:0;top:0;width:2.75rem;height:2.75rem;margin:-1.375rem;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .diem::before{content:"";position:absolute;inset:.95rem;border-radius:50%;background:var(--xanh);box-shadow:0 0 0 3px #fff}
 .diem[aria-pressed=true]::before{inset:.7rem;background:#fff;box-shadow:0 0 0 5px var(--xanh)}
+/* đang phóng to: chấm được chọn ẩn đi để thấy rõ linh kiện, bấm lại vào đó thì lùi ra */
+.dang-gan .robot3d{overflow:clip}
+.dang-gan canvas{mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000),linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-composite:intersect}
+.dang-gan .diem[aria-pressed=true]::before{opacity:0}
+.dang-gan .diem:not([aria-pressed=true]){opacity:.45}
+.robot3d{--o:var(--xanh);--chu-o:#fff}
+.hop .robot3d{--o:#fff;--chu-o:var(--muc)}
+.chu-thich,.mui-ten{position:absolute;opacity:0;pointer-events:none}
+.chu-thich{visibility:hidden;left:50%;bottom:4%;translate:-50%;width:max-content;max-width:min(20rem,92%);padding:.7rem 1rem;border-radius:.4rem;background:var(--o);color:var(--chu-o);line-height:1.4}
+.chu-thich strong{display:block}
+.mui-ten{inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round;stroke:var(--o)}
+.mui-ten path:first-child{stroke:var(--chu-o);stroke-width:7}
+
+/* robot kín màn hình */
+html:has(.hop[open]){overflow:hidden}
+.hop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden}
+dialog.hop .robot3d{position:absolute;inset:0;width:auto;margin:0;aspect-ratio:auto}
+.hop canvas{touch-action:none;outline-offset:-6px;mask:none!important}
+@media(min-aspect-ratio:3/2){.hop .chu-thich{left:auto;right:8%;bottom:auto;top:50%;translate:0 -50%;font-size:1.1rem}}
+@media(max-aspect-ratio:3/2){.hop .chu-thich{bottom:9%}}
+.dong{position:absolute;top:1rem;right:var(--le);width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.dong::before,.dong::after{content:"";position:absolute;left:.9rem;right:.9rem;top:calc(50% - 1px);height:2px;background:var(--xanh);rotate:45deg}
+.dong::after{rotate:-45deg}
+/* chuyển cảnh: sàn xanh loang ra từ chỗ robot, robot lớn dần lên; đóng thì ngược lại */
+@keyframes loang{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+[data-canh]::view-transition-old(root),[data-canh]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-canh=mo]::view-transition-new(root){animation:loang .7s cubic-bezier(.5,0,.2,1) both}
+[data-canh=dong]::view-transition-old(root){z-index:1;animation:loang .6s cubic-bezier(.5,0,.2,1) reverse both}
+::view-transition-group(robot){animation-duration:.7s;animation-timing-function:cubic-bezier(.5,0,.2,1)}
+::view-transition-old(robot),::view-transition-new(robot){height:100%;object-fit:contain}
 
 /* 1. Mở đầu: mặt sàn xanh, robot thật to */
 .mo-dau{padding:0;overflow:clip}
 .mo-dau .khuon{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh,58rem);padding-top:5rem;padding-bottom:clamp(2rem,4.5vw,3.6rem)}
 /* robot đứng giữa, to hết phần chiều cao mà tên linh kiện và khối chữ để lại */
 .mo-dau .robot3d{width:min(100%,max(21rem,calc((min(100svh,58rem) - 9rem - var(--chu))*1.25)));margin:auto auto 7rem;--chu:calc(7rem + clamp(2.3rem,4.4vw,4.4rem)*3.3)}
-.the-ten{position:absolute;top:calc(100% + .5rem);left:50%;translate:-50%;width:min(30rem,100vw - 2*var(--le));min-height:3.2em;text-align:center;text-wrap:balance}
 .mo-dau .loi{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 3rem}
 .mo-dau .loi h1{flex:none}
 .mo-dau .phu{flex:0 1 25rem}
@@ -100,8 +127,7 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,4.4vw,4.4rem);line-height:1.1;let
 .bang li .ten{font-size:1.08rem}
 .bang li button:hover .ten,.bang li button[aria-pressed=true] .ten{color:var(--xanh)}
 .bang li button[aria-pressed=true]{box-shadow:inset 4px 0 var(--xanh);padding-left:1.1rem}
-.bang .lam{margin-top:1.4rem}
-.bang .ghi-chu{flex:1 1 12rem}
+.bang .ghi-chu{margin-top:1.4rem}
 
 /* 4. Bốn việc: bốn khối đặt lệch như kệ, chừa lối ở giữa */
 .viec{display:grid;grid-template-columns:5fr 6fr;gap:4.5rem 6rem;margin-top:4rem}

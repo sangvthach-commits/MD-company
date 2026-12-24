@@ -2,7 +2,7 @@
   "trang": {
     "tieuDe": "MD AUTOBOT, nhóm nghiên cứu robot tự hành AMR",
     "moTa": "Nhóm sinh viên MD AUTOBOT nghiên cứu MD BOT V1, robot tự hành chở hàng trong kho. Xoay thử robot 3D và chơi thử kho hàng mini ngay trên trang.",
-    "diaChi": ""
+    "diaChi": "https://md-autobot.onrender.com"
   },
   "moDau": {
     "tieuDe": "Robot chở hàng\ntự tìm đường\ntrong kho",

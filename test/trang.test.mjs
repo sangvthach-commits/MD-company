@@ -37,6 +37,7 @@ test('kho mini có sẵn nút, dòng trạng thái và khung vẽ, để trang k
 test('có chỗ gắn hai robot 3D và kho mini, robot có ảnh sẵn khi chưa chạy 3D', () => {
   const h = tao();
   for (const i of ['robot-khung', 'robot-trong', 'kho-khung']) assert.match(h, new RegExp(`id="${i}"`));
+  assert.match(h, /id="robot-trong" data-san=""/); assert.ok(!h.includes('data-lam'), 'phần bên trong robot không có nút'); assert.match(h, /class="ghi-chu"/);
   assert.match(h, /id="robot-khung"[^>]*><img src="rd\.webp"/); assert.match(h, /id="robot-trong"[^>]*><img src="rt\.webp"/);
 });
 test('mỗi linh kiện là một nút để chỉ lên robot, đủ tên và công dụng cho nhãn 3D', () => {
@@ -78,9 +79,8 @@ test('trang biết có JavaScript trước khi vẽ lần đầu, để nút ở
   assert.ok(dau.includes(`script-src 'self' 'sha256-${createHash('sha256').update(ma).digest('base64')}'`));
 });
 
-test('màn hình đầu không có nút, không có dòng ghi chú; chỗ tên linh kiện để trống tới khi bấm chấm', () => {
+test('màn hình đầu không có nút, không có dòng ghi chú', () => {
   const dau = tao().match(/<section class="mo-dau[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(dau, /<button|<a /);
-  assert.match(dau, /<p class="the-ten" aria-live="polite"><\/p>/);
   assert.doesNotMatch(readFileSync('src/robot/robot3d.js', 'utf8'), /Bấm (vào robot|chấm)/);
 });

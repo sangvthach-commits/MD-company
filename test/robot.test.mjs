@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chieu, dich, nhan, nhin, phoiCanh, xoayZ } from '../src/robot/ma-tran.js';
 import { dia, hop } from '../src/robot/hinh-khoi.js';
-import { DAU, GOC_NHIN, khoangCachVua, KHUNG, matNhin, mayQuay, tienToi, viecKe, laBam } from '../src/robot/canh.js';
+import { DAU, GOC_NHIN, khoangCachVua, KHUNG, matNhin, mayQuay, tienToi, viecKe, laBam, doNet, GAN, GOC_MO, gocGan, gioiHan, muiTen } from '../src/robot/canh.js';
 import { DIEM, boPhan, tuThe } from '../src/robot/bo-phan.js';
 
 test('ma trận: dịch, xoay, nhân đúng thứ tự', () => {
@@ -90,4 +90,76 @@ test('mở vỏ trên điện thoại: các chấm linh kiện đủ xa nhau đ�
     const xa = Math.hypot((m[0] - n[0]) * 390 / 2, (m[1] - n[1]) * 312 / 2);
     assert.ok(xa >= 24, `${a} và ${b} cách ${xa.toFixed(1)} điểm ảnh`);
   }
+});
+
+test('toàn màn hình: vẽ nét theo màn hình nhưng không quá 4 triệu điểm ảnh', () => {
+  assert.equal(doNet(600, 480, 1), 1);
+  assert.equal(doNet(390, 844, 3), 2, 'điện thoại 3x chỉ cần gấp đôi');
+  for (const [r, c, d] of [[3840, 2160, 1], [2560, 1440, 2], [1920, 1080, 2]]) {
+    const n = doNet(r, c, d);
+    assert.ok(r * c * n * n <= 4e6 + 1, `${r}x${c}`);
+    assert.ok(n > .65, 'vẫn đủ nét');
+  }
+});
+
+const TI_LE = { 'máy tính': [1440, 812], 'điện thoại': [390, 756], 'trong trang': [390, 312] };
+test('toàn màn hình: mở vỏ ra là các chấm tách rời nhau', () => {
+  for (const [ten, can] of [['máy tính', 80], ['điện thoại', 44]]) {
+    const [r, c] = TI_LE[ten], { V } = mayQuay({ mo: 1, ...GOC_MO }, r / c), p = Object.values(DIEM).map((d) => chieu(V, d));
+    for (const a of p) for (const b of p) if (a !== b) {
+      const xa = Math.hypot((a[0] - b[0]) * r / 2, (a[1] - b[1]) * c / 2);
+      assert.ok(xa >= can, `${ten}: hai chấm cách ${xa.toFixed(1)}`);
+    }
+  }
+});
+test('phóng to linh kiện: nằm giữa khung, to ít nhất gấp đôi, vỏ không che', () => {
+  assert.deepEqual(Object.keys(GAN).sort(), Object.keys(DIEM).sort());
+  for (const [ma, g] of Object.entries(GAN)) for (const [ten, [r, c]] of Object.entries(TI_LE)) {
+    const co = (may) => { // chiều cao trên màn hình của một đoạn dài 0,2 tại linh kiện
+      const { V } = mayQuay(may, r / c), [x, y, z] = DIEM[ma];
+      return Math.abs(chieu(V, [x, y + .1, z])[1] - chieu(V, [x, y - .1, z])[1]);
+    };
+    const gan = { mo: 1, gan: 1, ...g }, { V, mat } = mayQuay(gan, r / c), [x, y] = chieu(V, DIEM[ma]);
+    const [cx, cy] = r / c > 1.5 ? [-.24, 0] : [0, .24]; // chừa chỗ cho ô chú thích: bên phải, hoặc bên dưới
+    assert.ok(Math.abs(x - cx) < .5 && Math.abs(y - cy) < .5, `${ma}, ${ten}: lệch giữa ${x.toFixed(2)}, ${y.toFixed(2)}`);
+    assert.ok(co(gan) >= 2 * co({ mo: 1, xoay: g.xoay, cao: g.cao }), `${ma}, ${ten}: chưa to gấp đôi`);
+    for (let k = .02; k < 1; k += .02) {
+      const [a, b, d] = DIEM[ma].map((v, i) => v + (mat[i] - v) * k);
+      assert.ok(!(Math.abs(a) < 3.2 && b > 3.32 && b < 4.82 && Math.abs(d) < 2.5), `${ma}, ${ten}: bị vỏ che`);
+    }
+  }
+});
+test('phóng to linh kiện: xoay hết cỡ cho phép vẫn không chui vào trong robot', () => {
+  for (const [ma, g] of Object.entries(GAN)) for (const them of [-9, 0, 9]) for (const them2 of [-9, 9]) for (const [r, c] of Object.values(TI_LE)) {
+    const { mat: [x, y, z] } = mayQuay({ mo: 1, gan: 1, ...g, ...gioiHan(g, { xoay: g.xoay + them, cao: them2 }) }, r / c);
+    assert.ok(Math.abs(x) > 3.3 || Math.abs(z) > 2.6 || y > 5, `${ma}: máy quay ở ${[x, y, z].map((v) => v.toFixed(1))}`);
+  }
+});
+test('làm mờ: mỗi linh kiện có một vùng giữ rõ riêng, không lẫn sang nhau hay sang tấm sàn', () => {
+  const ds = Object.entries(GAN), nua = (g) => [g.a, g.b, g.c], tam = (g) => [g.x, g.y, g.z];
+  for (const [ma, g] of ds) {
+    assert.ok(DIEM[ma].every((v, i) => Math.abs(v - tam(g)[i]) <= nua(g)[i] + .06), `${ma}: chấm nằm ngoài vùng rõ`);
+    assert.ok(g.y - g.b > .72, `${ma}: dính tấm sàn`);
+    for (const [kia, k] of ds) if (kia !== ma) assert.ok(tam(g).some((v, i) => Math.abs(v - tam(k)[i]) >= nua(g)[i] + nua(k)[i]), `${ma} lẫn ${kia}`);
+  }
+});
+test('mũi tên: đi từ mép ô chú thích tới đúng linh kiện', () => {
+  const o = { x: 100, y: 200, w: 80, h: 40 };
+  assert.match(muiTen(o, [140, 50]), /^M140 200L140 50M/); // ô ở dưới thì đi thẳng lên
+  assert.match(muiTen(o, [20, 220]), /^M100 220L20 220M/); // ô ở bên phải thì đi ngang sang
+  const so = muiTen(o, [20, 220]).match(/-?[\d.]+/g).map(Number);
+  assert.equal(so.length, 12);
+  assert.ok(so[6] > 20 && so[10] > 20 && (so[7] - 220) * (so[11] - 220) < 0, 'đầu mũi tên xoè về phía ô');
+  assert.equal(muiTen(o, [120, 210]), '', 'linh kiện nằm dưới ô thì không vẽ');
+});
+test('giới hạn xoay: nhìn cả robot thì xoay tự do, đang phóng to thì chỉ quanh linh kiện', () => {
+  assert.deepEqual(gioiHan(undefined, { xoay: 50, cao: 3 }), { xoay: 50, cao: .7 });
+  const h = gioiHan(GAN.pi, { xoay: GAN.pi.xoay + 2 * Math.PI + .5, cao: .2 });
+  assert.ok(Math.abs(h.xoay - GAN.pi.xoay - 2 * Math.PI - .5) < 1e-9, 'đã quay nhiều vòng vẫn đúng');
+  assert.ok(Math.abs(gioiHan(GAN.pi, { xoay: GAN.pi.xoay + 1.5, cao: .2 }).xoay - GAN.pi.xoay - 1) < 1e-9);
+});
+test('xoay tới linh kiện theo đường ngắn nhất', () => {
+  assert.ok(Math.abs(gocGan(.6, .6 + 4 * Math.PI) - .6) < 1e-9);
+  assert.ok(Math.abs(gocGan(-3, 3) - (3 - 2 * Math.PI)) < 1e-9);
+  assert.ok(Math.abs(gocGan(20, .5) - 20) <= Math.PI);
 });

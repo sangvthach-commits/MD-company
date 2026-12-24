@@ -8,9 +8,9 @@ const DINH = `#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 m;
 uniform mat4 V,M;out vec3 N,W;out vec4 C;
 void main(){vec4 w=M*vec4(p,1);W=w.xyz;N=mat3(M)*n;C=m;gl_Position=V*w;}`;
-// T.x: độ đậm. T.y: 1 là mặt sàn (chỉ vẽ bóng), 0 là vật. S: bóng của thân robot và của kệ.
+// B, H: tâm và nửa cạnh vùng giữ rõ; ngoài vùng đó thì mờ đi theo G. T.x: độ đậm. T.y: 1 là mặt sàn (chỉ vẽ bóng), 0 là vật. S: bóng của thân robot và của kệ.
 const DIEM_ANH = `#version 300 es
-precision highp float;in vec3 N,W;in vec4 C;uniform vec3 E,L;uniform vec2 T,S;out vec4 o;
+precision highp float;in vec3 N,W;in vec4 C;uniform vec3 E,L,B,H;uniform vec2 T,S;uniform float G;out vec4 o;
 float bong(vec2 b,float s){vec2 q=smoothstep(-s,s,b-abs(W.xz));return q.x*q.y;}
 void main(){
 if(T.y>.5){float d=length(W.xz)/5.2,a=1.-(1.-.5*S.x*bong(vec2(3.1,2.4),.7))*(1.-.34*S.y*bong(vec2(4.1,2.6),1.5));
@@ -20,7 +20,8 @@ float k=max(dot(n,L),0.),f=pow(1.-max(dot(n,v),0.),4.);
 vec3 c=C.rgb*(mix(vec3(.46,.53,.68),vec3(.68,.7,.74),.5+.5*n.y)+k*.38);
 c*=mix(.7,1.,smoothstep(0.,1.6,W.y));
 c+=C.a*(pow(max(dot(n,h),0.),50.)*.4+f*.2);
-o=vec4(min(c,1.)*T.x,T.x);}`;
+vec3 q=abs(W-B)-H;float m=G*smoothstep(0.,.02,max(q.x,max(q.y,q.z)));
+c=mix(min(c,1.),vec3(dot(min(c,1.),vec3(.3,.6,.1))),m*.8);o=vec4(c,1)*T.x*(1.-.78*m);}`;
 
 function chuongTrinh(gl) {
   const p = gl.createProgram();
@@ -34,7 +35,7 @@ function chuongTrinh(gl) {
 
 function bien(gl, p) {
   gl.useProgram(p);
-  return Object.fromEntries(['V', 'M', 'E', 'L', 'T', 'S'].map((t) => [t, gl.getUniformLocation(p, t)]));
+  return Object.fromEntries(['V', 'M', 'E', 'L', 'T', 'S', 'B', 'H', 'G'].map((t) => [t, gl.getUniformLocation(p, t)]));
 }
 
 function dayLen(gl, { v, i }) {
@@ -62,7 +63,7 @@ export async function taoVe(tranh, bao) {
     if (lanNay !== lan || gl.isContextLost()) return;
     u = bien(gl, p);
     hinh = Object.fromEntries(Object.entries({ ...boPhan(), san: SAN }).map(([t, h]) => [t, dayLen(gl, h)]));
-    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.enable(gl.CULL_FACE);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     return true;
   };
@@ -82,7 +83,12 @@ export async function taoVe(tranh, bao) {
     gl.uniform3fv(u.E, mat);
     gl.uniform3f(u.L, .62 * Math.sin(g) * s, s, .62 * Math.cos(g) * s);
     gl.uniform2f(u.S, 1, ke * (1 - .35 * nang));
+    gl.uniform3f(u.B, gio.x, gio.y, gio.z);
+    gl.uniform3f(u.H, gio.a, gio.b, gio.c);
+    gl.uniform1f(u.G, gio.gan);
+    // Vật đặc không hoà màu: phần mờ chỉ để lộ nền, không lộ các lớp phía sau chồng lên nhau.
     const hinhVe = (t, M, dam = 1) => {
+      gl[t === 'san' || dam < 1 ? 'enable' : 'disable'](gl.BLEND);
       gl.uniformMatrix4fv(u.M, false, M);
       gl.uniform2f(u.T, dam, t === 'san' ? 1 : 0);
       gl.bindVertexArray(hinh[t][0]);
