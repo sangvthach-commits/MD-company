@@ -10,10 +10,10 @@ Trang này đã làm gì để nhẹ và nhanh, vì sao, và đo được bao nh
 | Điểm dễ tiếp cận, cách làm đúng chuẩn, tìm kiếm | 100, 100, 100 | |
 | Nội dung chính hiện ra (giả lập mạng điện thoại chậm) | khoảng 1,4 giây | |
 | Trang bị nhảy khi tải (thang 0 là không nhảy) | 0 | |
-| Dung lượng lần tải đầu | 94,4 KB | tối đa 150 KB |
+| Dung lượng lần tải đầu | 95,2 KB | tối đa 150 KB |
 | Robot 3D | 6,8 KB | tối đa 10 KB |
 | Kho nhiều robot | 5 KB | tối đa 10 KB |
-| Bài thử tự động | 78/78 đạt | |
+| Bài thử tự động | 100/100 đạt | |
 
 Dung lượng tính sau khi nén, đúng như lúc gửi qua mạng.
 
