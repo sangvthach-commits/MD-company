@@ -10,9 +10,9 @@ Trang này đã làm gì để nhẹ và nhanh, vì sao, và đo được bao nh
 | Điểm dễ tiếp cận, cách làm đúng chuẩn, tìm kiếm | 100, 100, 100 | |
 | Nội dung chính hiện ra (giả lập mạng điện thoại chậm) | khoảng 1,4 giây | |
 | Trang bị nhảy khi tải (thang 0 là không nhảy) | 0 | |
-| Dung lượng lần tải đầu | 97,1 KB | tối đa 150 KB |
-| Robot 3D | 5,4 KB | tối đa 10 KB |
-| Kho nhiều robot | 4 KB | tối đa 10 KB |
+| Dung lượng lần tải đầu | 94,4 KB | tối đa 150 KB |
+| Robot 3D | 6,8 KB | tối đa 10 KB |
+| Kho nhiều robot | 5 KB | tối đa 10 KB |
 | Bài thử tự động | 78/78 đạt | |
 
 Dung lượng tính sau khi nén, đúng như lúc gửi qua mạng.
@@ -31,7 +31,7 @@ Dung lượng tính sau khi nén, đúng như lúc gửi qua mạng.
 
 ## Kho nhiều robot hoạt động thế nào
 
-Kho có 72 kệ, 3 trạm lấy hàng, 8 ô sạc và 2, 5 hoặc 8 robot. Mỗi robot tự lặp lại: nhận một kệ, chui xuống gầm, nâng kệ, chở tới trạm, chờ người lấy hàng, trả kệ về chỗ cũ. Pin yếu thì về sạc.
+Kho có 72 kệ, 3 trạm lấy hàng, 8 ô sạc và 2, 5 hoặc 8 robot. Mỗi robot tự lặp lại: nhận một kệ, chui xuống gầm, nâng kệ, chở tới trạm, chờ người lấy hàng, trả kệ về chỗ cũ. Pin yếu thì về sạc. Mỗi kệ có mã riêng từ A1 đến I8. Hệ thống giao lệnh lần lượt cho từng robot: mã kệ bay từ hàng đơn chờ xuống robot, kệ đó sáng lên kèm số robot, và bảng bên dưới ghi rõ robot nào đang lấy kệ nào, giao tới trạm nào.
 
 Các robot tránh nhau bằng bốn luật:
 

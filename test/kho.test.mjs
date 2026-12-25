@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { H, laKe, SAC, taoKho, TRAM, W } from '../src/kho/mo-phong.js';
+import { H, laKe, SAC, taoKho, tenKe, TRAM, W } from '../src/kho/mo-phong.js';
 
 const o = (x, y) => y * W + x;
 // chạy từng chút như trên màn hình và soi mọi luật an toàn ở mỗi khung hình
@@ -56,7 +56,7 @@ test('gọi một kệ: robot rảnh kế tiếp chở đúng kệ đó tới tr
 
 test('bị vây kín thì báo kẹt, dọn đi thì chạy tiếp', () => {
   const k = taoKho({ so: 1, hat: 2 });
-  for (let i = 0; i < 400 && k.t.robot[0].viec !== 'lay'; i++) k.buoc(.05);
+  for (let i = 0; i < 900 && k.t.robot[0].viec !== 'lay'; i++) k.buoc(.05);
   const [x, y] = [20, TRAM.findIndex((s) => s[0] === k.t.robot[0].o) * 3 + 1];
   for (const c of [o(x, y - 1), o(x, y + 1)]) assert.equal(k.datVatCan(c), 'dat');
   for (let i = 0; i < 100; i++) k.buoc(.05);
@@ -79,4 +79,58 @@ test('giảm số robot: robot thừa làm nốt việc rồi về ô sạc; pin
 test('tab ngủ lâu rồi mở lại không làm treo trang', () => {
   const k = taoKho({ so: 8, hat: 1 }), t = performance.now(); k.buoc(3600);
   assert.ok(performance.now() - t < 50); assert.ok(k.t.robot.every((r) => Number.isFinite(r.x)));
+});
+
+test('mỗi chỗ để kệ có một mã riêng theo khu, từ A1 đến I8', () => {
+  const ma = Array.from({ length: W * H }, (_, c) => c).filter(laKe).map(tenKe);
+  assert.deepEqual([o(2, 1), o(5, 1), o(2, 2), o(7, 1), o(2, 4), o(15, 8)].map(tenKe), ['A1', 'A4', 'A5', 'B1', 'D1', 'I8']);
+  assert.equal(new Set(ma).size, 72);
+});
+
+test('robot đứng yên nhận lệnh từ hệ thống, rồi tới đúng kệ và đúng trạm ghi trong lệnh', () => {
+  const k = taoKho({ so: 5, hat: 9 }), nho = k.t.robot.map(() => ({})); let nhan = 0, nang = 0, lay = 0;
+  chay(k, 240, () => k.t.robot.forEach((r, i) => {
+    const c = nho[i];
+    if (r.viec === 'nhan') {
+      if (c.viec !== 'nhan') { nhan++; Object.assign(c, { o: r.o, ma: r.ma, tram: r.tram, gui: 0 }); }
+      assert.equal(r.o, c.o); assert.ok(r.tram >= 0); assert.ok(k.daGui(r) >= c.gui && k.daGui(r) <= 1); c.gui = k.daGui(r);
+    } else if (c.viec === 'nhan') { assert.equal(r.viec, 'toiKe'); assert.ok(c.gui > .85, `lệnh mới bay được ${c.gui}`); }
+    if (r.viec === 'nang') { nang++; assert.equal(r.o, c.ma); }
+    if (r.viec === 'lay') { lay++; assert.equal(r.o, TRAM[c.tram][0]); assert.equal(r.ma, c.ma); }
+    c.viec = r.viec;
+  }));
+  assert.ok(nhan > 10 && nang && lay);
+});
+
+test('hệ thống luôn có đơn chờ, giao theo thứ tự, kệ người xem gọi được lên đầu hàng', () => {
+  const k = taoKho({ so: 2, hat: 3 });
+  assert.equal(k.t.don.length, 4);
+  const dau = k.t.don.slice(0, 2); chay(k, 2);
+  assert.deepEqual(k.t.robot.slice(0, 2).map((r) => r.ma), dau); assert.equal(k.t.don.length, 4);
+  const cuoi = k.t.don[3];
+  assert.equal(k.goiKe(cuoi), true); assert.equal(k.t.don[0], cuoi); assert.equal(k.t.don.length, 4);
+  assert.equal(k.goiKe(cuoi), false); assert.equal(k.goiKe(dau[0]), false);
+});
+
+test('bảng lệnh nói rõ từng robot nhận lệnh gì và đang làm gì', () => {
+  const k = taoKho({ so: 1, hat: 4 }), r = k.t.robot[0], thay = {};
+  assert.deepEqual(k.lenh(r), ['Chưa có lệnh', 'Đang chờ hệ thống giao lệnh']);
+  assert.deepEqual(k.lenh(k.t.robot[1]), ['Chưa có lệnh', 'Đang ở ô sạc']);
+  k.goiKe(o(8, 4));
+  chay(k, 60, () => { if (r.ma === o(8, 4)) thay[r.viec] = k.lenh(r); });
+  assert.deepEqual(thay.nhan, ['Lấy kệ E2, giao trạm 1', 'Đang nhận lệnh từ hệ thống']);
+  assert.equal(thay.toiKe[1], 'Đang tới kệ E2'); assert.equal(thay.nang[1], 'Đã tới E2, đang nâng kệ');
+  assert.equal(thay.toiTram[1], 'Đang chở E2 tới trạm 1'); assert.equal(thay.lay[1], 'Đang lấy hàng ở trạm 1');
+  assert.equal(thay.tra[1], 'Đang trả kệ về E2'); assert.equal(thay.ha[1], 'Hạ kệ xuống E2, báo đã xong');
+});
+
+test('hệ thống giao lần lượt từng robot, robot tới lượt sau đứng chờ lệnh', () => {
+  const k = taoKho({ so: 5, hat: 6 }), luc = [];
+  k.buoc(.45); assert.equal(k.t.robot.filter((r) => r.viec === 'nhan').length, 1);
+  assert.deepEqual(k.lenh(k.t.robot[1]), ['Chưa có lệnh', 'Đang chờ hệ thống giao lệnh']);
+  assert.deepEqual(k.lenh(k.t.robot[6]), ['Chưa có lệnh', 'Đang ở ô sạc']);
+  for (let i = 1; i < 200; i++) { k.buoc(.05); k.t.robot.forEach((r, j) => { if (r.viec === 'nhan') luc[j] ??= i * .05; }); }
+  assert.equal(luc.filter((x) => x !== undefined).length, 5);
+  for (let j = 1; j < 5; j++) assert.ok(luc[j] - (luc[j - 1] ?? 0) > .7, `robot ${j + 1}: ${luc}`);
+  assert.ok(luc[4] < 5);
 });

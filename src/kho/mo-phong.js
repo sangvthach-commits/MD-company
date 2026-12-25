@@ -1,8 +1,10 @@
 // Luật của kho nhiều robot, không dính gì tới màn hình nên thử được bằng máy.
 // Mỗi nhịp mọi robot cùng chọn ô kế tiếp theo cách PIBT: robot đợi lâu nhất chọn trước, robot chắn đường phải tránh ra.
 export const W = 22, H = 10, TOI_DA = 8;
-const NHIP = .42, HUONG = [[1, 0], [0, 1], [-1, 0], [0, -1]]; // giây cho một ô; phải, xuống, trái, lên
+const NHIP = .42, NHAN = 4, CACH = 2, DON = 4, /* số nhịp nhận lệnh, số nhịp giữa hai lần giao, số đơn luôn nằm chờ */ HUONG = [[1, 0], [0, 1], [-1, 0], [0, -1]]; // giây cho một ô; phải, xuống, trái, lên
 export const laKe = (o) => { const x = o % W, y = (o / W) | 0; return y % 3 > 0 && x > 1 && x < 16 && x % 5 !== 1; };
+// Mã chỗ để kệ: chín khu từ A đến I, mỗi khu tám chỗ đánh số từ trái sang phải, hàng trên trước.
+export const tenKe = (o) => { const x = o % W - 2, y = (o / W) | 0; return 'ABCDEFGHI'[((y / 3) | 0) * 3 + ((x / 5) | 0)] + (x % 5 + (y % 3 - 1) * 4 + 1); };
 export const TRAM = [1, 4, 7].map((y) => [20, 19, 18].map((x) => y * W + x)); // ô đứng lấy hàng, rồi hai ô xếp hàng
 export const SAC = [1, 2, 3, 4, 5, 6, 7, 8].map((y) => y * W);
 const laTuong = (o) => o % W === W - 1 || o === 0 || o === (H - 1) * W;
@@ -22,7 +24,7 @@ const CHIEU = Array.from({ length: W * H }, (_, o) => {
 
 export function taoKho({ so = 5, hat = Date.now() } = {}) {
   const t = { so };
-  let nho, goi, dat, chu, giu, dang;
+  let nho, goi, dat, chu, giu, dang; // goi: bao nhiêu đơn đầu hàng là do người xem gọi
   const ngau = (n) => (hat = (hat * 48271 % 2147483647) || 1) % n;
 
   // Quãng đường từ mọi ô tới đích. Robot chở kệ chỉ đi được trong lối, robot không chở thì chui được dưới gầm kệ.
@@ -42,13 +44,19 @@ export function taoKho({ so = 5, hat = Date.now() } = {}) {
   }
   const xa = (r) => quang(r.dich, r.tai);
 
+  const themDon = () => { while (t.don.length < DON) { const c = KE[ngau(KE.length)]; if (!dat[c]) { dat[c] = 1; t.don.push(c); } } };
+  // Hệ thống giao đơn đầu hàng cho robot đang rảnh, kèm trạm đang ít việc nhất. Mỗi lúc chỉ giao cho một robot.
   const nhanViec = (r) => {
-    let c = goi.shift();
-    if (c === undefined) do c = KE[ngau(KE.length)]; while (dat[c]);
-    dat[c] = 1; r.ma = c; r.viec = 'toiKe'; r.dich = c;
+    if (t.phat) return;
+    t.phat = CACH;
+    const dong = TRAM.map((_, i) => t.robot.filter((q) => q.tram === i).length);
+    r.ma = r.dich = t.don.shift(); r.tram = r.giao = dong.indexOf(Math.min(...dong)); r.viec = 'nhan'; r.nghi = NHAN;
+    if (goi) goi--;
+    themDon();
   };
   const xongViec = (r) => {
-    if (r.i < t.so && r.pin > .3) return nhanViec(r);
+    r.ma = -1;
+    if (r.i < t.so && r.pin > .3) { r.viec = 'cho'; r.dich = r.o; return nhanViec(r); }
     r.can = r.pin > .3 ? .3 : .9; r.viec = 'veSac'; r.dich = SAC[r.i];
   };
 
@@ -56,13 +64,13 @@ export function taoKho({ so = 5, hat = Date.now() } = {}) {
   function xet(r) {
     if (r.nghi && --r.nghi) return;
     if (r.viec === 'sac') { r.pin = Math.min(1, r.pin + .02); if (r.i < t.so && r.pin >= r.can) nhanViec(r); return; }
+    if (r.viec === 'cho') return xongViec(r);
+    if (r.viec === 'nhan') r.viec = 'toiKe';
     if (r.o !== r.dich) return;
     r.doi = 0;
     if (r.viec === 'toiKe') { r.viec = 'nang'; r.nghi = 2; }
-    else if (r.viec === 'nang') {
-      const dong = TRAM.map((_, i) => t.robot.filter((q) => q.tram === i).length);
-      t.coKe[r.o] = 0; r.tai = 1; r.viec = 'toiTram'; r.tram = dong.indexOf(Math.min(...dong));
-    } else if (r.viec === 'toiTram' && r.o === TRAM[r.tram][0]) { r.viec = 'lay'; r.nghi = 6; }
+    else if (r.viec === 'nang') { t.coKe[r.o] = 0; r.tai = 1; r.viec = 'toiTram'; }
+    else if (r.viec === 'toiTram' && r.o === TRAM[r.tram][0]) { r.viec = 'lay'; r.nghi = 6; }
     else if (r.viec === 'lay') { t.xong++; r.tram = -1; r.viec = 'tra'; r.dich = r.ma; }
     else if (r.viec === 'tra') { r.viec = 'ha'; r.nghi = 2; }
     else if (r.viec === 'ha') { t.coKe[r.o] = 1; dat[r.o] = r.tai = 0; xongViec(r); }
@@ -92,6 +100,7 @@ export function taoKho({ so = 5, hat = Date.now() } = {}) {
   }
 
   function nhip() {
+    if (t.phat) t.phat--;
     for (const r of t.robot) {
       // đứng mãi một chỗ dù được chọn trước: có thể đang chặn lối ra duy nhất của robot kia, nên nhường lượt
       if (r.di || r.nghi || r.viec === 'sac') r.yen = 0; else if (++r.yen > 5 + ngau(8)) r.yen = r.doi = 0;
@@ -120,20 +129,37 @@ export function taoKho({ so = 5, hat = Date.now() } = {}) {
     }
   };
   const lamLai = () => {
-    nho = new Map(); goi = []; dat = new Uint8Array(W * H); chu = new Int8Array(W * H); giu = new Int8Array(W * H); dang = new Uint8Array(TOI_DA);
+    nho = new Map(); goi = 0; dat = new Uint8Array(W * H); chu = new Int8Array(W * H); giu = new Int8Array(W * H); dang = new Uint8Array(TOI_DA);
     Object.assign(t, {
-      chan: new Uint8Array(W * H), coKe: Uint8Array.from({ length: W * H }, (_, o) => +laKe(o)), xong: 0, ket: 0, p: 0,
-      robot: SAC.map((o, i) => ({ i, o, ke: o, dich: o, ma: -1, tram: -1, tai: 0, viec: 'sac', nghi: 0, doi: 0, yen: 0, huong: 0, huongMoi: 0, pin: .95 - .07 * i, can: 0 })),
+      chan: new Uint8Array(W * H), coKe: Uint8Array.from({ length: W * H }, (_, o) => +laKe(o)), xong: 0, ket: 0, p: 0, phat: 0, don: [],
+      robot: SAC.map((o, i) => ({ i, o, ke: o, dich: o, ma: -1, tram: -1, giao: -1, tai: 0, viec: 'sac', nghi: 0, doi: 0, yen: 0, huong: 0, huongMoi: 0, pin: .95 - .07 * i, can: 0 })),
     });
-    datCho();
+    themDon(); datCho();
   };
   lamLai();
 
   return {
     t, lamLai,
     datSo(n) { t.so = n; },
-    goiKe(o) { if (!t.coKe[o] || dat[o]) return false; dat[o] = 1; goi.push(o); return true; },
-    dangGoi: () => goi,
+    // Kệ người xem gọi được chen lên đầu hàng đơn, sau những kệ đã gọi trước đó.
+    goiKe(o) {
+      const i = t.don.indexOf(o);
+      if (!t.coKe[o] || (dat[o] && i < goi)) return false;
+      dat[o] = 1; if (i >= 0) t.don.splice(i, 1);
+      t.don.splice(goi++, 0, o);
+      return true;
+    },
+    dangGoi: () => t.don.slice(0, goi),
+    daGui: (r) => (r.viec === 'nhan' ? (NHAN - r.nghi + t.p) / NHAN : 1), // lệnh đã bay được mấy phần đường
+    lenh(r) {
+      const ke = r.ma >= 0 && tenKe(r.ma), tram = `trạm ${r.tram + 1}`;
+      if (r.viec === 'cho' || (r.viec === 'sac' && r.i < t.so && r.pin >= r.can)) return ['Chưa có lệnh', 'Đang chờ hệ thống giao lệnh'];
+      if (r.viec === 'sac' || r.viec === 'veSac') return ['Chưa có lệnh', r.viec === 'sac' ? 'Đang ở ô sạc' : 'Đang về ô sạc'];
+      return [`Lấy kệ ${ke}, giao trạm ${r.giao + 1}`, {
+        nhan: 'Đang nhận lệnh từ hệ thống', toiKe: `Đang tới kệ ${ke}`, nang: `Đã tới ${ke}, đang nâng kệ`, toiTram: `Đang chở ${ke} tới ${tram}`,
+        lay: `Đang lấy hàng ở ${tram}`, tra: `Đang trả kệ về ${ke}`, ha: `Hạ kệ xuống ${ke}, báo đã xong`,
+      }[r.viec]];
+    },
     datVatCan(o) {
       if (!(o >= 0 && o < W * H) || laKe(o) || laTuong(o) || SAC.includes(o) || TRAM.flat().includes(o) || t.robot.some((r) => r.o === o || r.ke === o)) return 'tu-choi';
       t.chan[o] ^= 1; nho.clear();

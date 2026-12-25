@@ -149,6 +149,14 @@ html:not(.co-js) #kho-khung>:not(noscript){display:none}
 .dieu-khien{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .nhom-nut{display:flex;gap:.3rem}
 .so-lieu{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin:1.2rem 0 1rem;font-variant-numeric:tabular-nums}
+.he-thong{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:0;padding:.7rem 1rem;min-height:3.4rem;background:var(--suong);border-radius:.6rem}
+.don-cho{display:flex;gap:.4rem;min-height:1.8rem}
+.don-cho span{min-width:40px;padding:.1rem .5rem;border-radius:.5rem;background:var(--trang);color:var(--xanh);font-weight:600;text-align:center}
+.don-cho span:first-child{background:var(--xanh);color:var(--trang)}
+.bang-lenh{display:grid;grid:repeat(4,auto)/auto-flow 1fr;gap:0 3rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.bang-lenh li{display:grid;grid-template-columns:1.9rem 13rem 1fr;gap:0 .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--net)}
+.bang-lenh b{width:1.9rem;line-height:1.9rem;border-radius:.45rem;background:var(--xanh);color:var(--trang);text-align:center}
+.bang-lenh .nghi b{background:#6b7a94}
 .so-lieu b{font-family:var(--tieu);font-size:1.5rem;color:var(--xanh);display:inline-block;min-width:1.3ch}
 .tin{margin:1rem 0;min-height:1.6em}
 
@@ -211,7 +219,11 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 :root{--lan:3.1rem}
 :is(.phan-robot,.phan-viec,.phan-kho,.ve-sau) .qua{display:none}
 :is(.phan-robot,.phan-kho) .khuon{padding-right:calc(var(--le) + var(--lan))}
-.san-kho{aspect-ratio:10/22;width:min(100%,78svh*10/22);margin-inline:auto}
+.bang-lenh{grid:auto-flow/1fr}
+.bang-lenh li{grid-template-columns:1.9rem 1fr;font-size:.95rem}
+.bang-lenh li>:last-child{grid-column:2}
+.he-thong{padding:.6rem .8rem}
+.san-kho{aspect-ratio:10/24;width:min(100%,82svh*10/24);margin-inline:auto}
 .co-js nav{display:none}
 .co-js .mo nav{display:flex;flex-direction:column;gap:0;position:absolute;inset:100% 0 auto;background:#fff;color:var(--muc);padding:.5rem var(--le) 1.5rem;font-size:1.2rem}
 .co-js .mo.dau{background:#fff;color:var(--muc)}

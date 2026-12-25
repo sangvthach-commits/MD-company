@@ -32,6 +32,8 @@ test('kho mini có sẵn nút, dòng trạng thái và khung vẽ, để trang k
   assert.match(kho, /<canvas class="san-kho"/);
   assert.equal(kho.match(/<button[^>]* disabled/g)?.length, 6);
   assert.match(kho, /role="status">Chạm vào một kệ/);
+  assert.equal(kho.match(/<li/g)?.length, 8, 'bảng lệnh có sẵn một dòng cho mỗi robot');
+  assert.match(kho, /class="don-cho"/);
 });
 
 test('có chỗ gắn hai robot 3D và kho mini, robot có ảnh sẵn khi chưa chạy 3D', () => {
