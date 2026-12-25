@@ -6,9 +6,9 @@ Trang này đã làm gì để nhẹ và nhanh, vì sao, và đo được bao nh
 
 | Đo cái gì | Kết quả | Mức tự đặt |
 |---|---|---|
-| Điểm tốc độ Lighthouse, giả lập điện thoại, 3 lượt | 99, 100, 100 | |
+| Điểm tốc độ Lighthouse, giả lập điện thoại, 3 lượt | 92, 100, 98 | |
 | Điểm dễ tiếp cận, cách làm đúng chuẩn, tìm kiếm | 100, 100, 100 | |
-| Nội dung chính hiện ra (giả lập mạng điện thoại chậm) | khoảng 1,4 giây | |
+| Nội dung chính hiện ra (giả lập mạng điện thoại chậm) | 1,1 đến 1,4 giây | |
 | Trang bị nhảy khi tải (thang 0 là không nhảy) | 0 | |
 | Dung lượng lần tải đầu | 95,2 KB | tối đa 150 KB |
 | Robot 3D | 6,8 KB | tối đa 10 KB |
