@@ -4,13 +4,13 @@ import { createHash } from 'node:crypto';
 import { basename, extname, join } from 'node:path';
 import sharp from 'sharp';
 
-const RONG = 640, CAO = 800, TOI_DA = 60 * 1024;
+const TOI_DA = 60 * 1024;
 
-export async function xuLyAnh(duongDan, thuMucRa) {
+export async function xuLyAnh(duongDan, thuMucRa, { rong: RONG = 640, cao: CAO = 800, thuMuc = 'anh' } = {}) {
   const ten = basename(duongDan);
   let tep;
   // đọc hẳn vào bộ nhớ để Windows không khóa file ảnh của người dùng
-  try { tep = await readFile(duongDan); } catch { throw new Error(`Không tìm thấy ảnh "${ten}". Hãy kiểm tra tên file trong thư mục anh/.`); }
+  try { tep = await readFile(duongDan); } catch { throw new Error(`Không tìm thấy ảnh "${ten}". Hãy kiểm tra tên file trong thư mục ${thuMuc}/.`); }
   let goc;
   try {
     // rotate() không tham số: xoay theo thông tin máy ảnh ghi lại

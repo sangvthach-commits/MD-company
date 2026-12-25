@@ -18,6 +18,7 @@ Không cần biết lập trình. Gần như mọi chữ trên trang nằm trong
 | Hướng phát triển, lộ trình | `huongPhatTrien`, `loTrinh` |
 | Thành viên, giảng viên | `nhom` |
 | Email, đơn vị | `lienHe` |
+| Trang "Xem thêm về dự án" | `xemThem` |
 
 Chỗ nào để trống `""` thì bản xem thử ghi "cần bổ sung", và lệnh đăng sẽ dừng. Nếu không muốn có vai trò của một người hoặc email của nhóm, xóa hẳn phần `"vaiTro": ""` hoặc `"email": ""` cùng dấu phẩy đi kèm. Ảnh (`anh`) và địa chỉ web (`diaChi`) thì được để trống.
 
@@ -27,6 +28,29 @@ Chỗ nào để trống `""` thì bản xem thử ghi "cần bổ sung", và l�
 2. Trong `noi-dung.json`, ở đúng tên người đó, ghi `"anh": "xuan-lam.jpg"`.
 
 Ảnh lớn cũng được, trang tự thu nhỏ. Ảnh iPhone đuôi `.heic` phải đổi sang `.jpg` trước.
+
+## Thêm bài báo, tài liệu
+
+Làm ngay trên GitHub, không cần cài gì:
+
+1. Nếu là file (PDF, Word, PowerPoint, Excel, ảnh, video, zip): mở thư mục `xem-them/`, bấm **Add file → Upload files**, kéo file vào rồi bấm **Commit changes**. Nếu là bài trên web thì bỏ qua bước này.
+2. Mở `noi-dung.json`, bấm hình cây bút, tìm `"muc": []` trong mục `xemThem` và điền vào giữa hai dấu ngoặc vuông.
+3. Bấm **Commit changes**. Vài phút sau trang tự cập nhật.
+
+Mẫu có một file và một bài báo:
+
+```json
+"muc": [
+  { "ten": "Tên tài liệu", "ngay": "24/12/2026", "tep": "bao-cao.pdf" },
+  { "ten": "Tên bài báo", "ngay": "12/2026", "link": "https://dia-chi-bai-bao" }
+]
+```
+
+- Mỗi mục có `ten` và đúng một trong hai: `tep` (tên file trong `xem-them/`, giống hệt cả chữ hoa, chữ thường) hoặc `link` (bắt đầu bằng `https://`).
+- Không bắt buộc: `ngay` (viết `24/12/2026`, `12/2026` hoặc `2026`), `moTa` (một câu tóm tắt), `anh` (tên ảnh trong `xem-them/`).
+- `tep` tự vào cột Tài liệu, `link` tự vào cột Bài báo. Muốn đổi cột thì thêm `"loai": "tài liệu"` hoặc `"loai": "bài báo"`.
+- Mục có ngày mới nhất tự lên ô lớn. Giữa hai mục phải có dấu phẩy, sau mục cuối thì không.
+- Chỉ đăng file mà nhóm có quyền chia sẻ. Bài của báo khác thì dẫn `link`, không tải bài về đăng lại.
 
 ## Xem thử trên máy
 

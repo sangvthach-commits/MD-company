@@ -75,6 +75,11 @@
     ],
     "huongDan": { "ten": "ThS. Phạm Văn Phát", "vaiTro": "Giảng viên hướng dẫn", "anh": "" }
   },
+  "xemThem": {
+    "tieuDe": "Xem thêm về dự án",
+    "loiDan": "Bài báo, tài liệu và đường dẫn liên quan đến robot AMR của nhóm.",
+    "muc": []
+  },
   "lienHe": {
     "tieuDe": "Trao đổi với nhóm",
     "loiDan": "Nhóm sẵn sàng trao đổi với thầy cô, doanh nghiệp và các bạn sinh viên quan tâm.",

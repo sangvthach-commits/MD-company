@@ -10,31 +10,38 @@ export async function kiemTraDist(thuMuc, { dang }) {
   const loi = [];
   const ten = (await readdir(thuMuc, { recursive: true, withFileTypes: true })).filter((f) => f.isFile())
     .map((f) => join(f.parentPath, f.name).slice(thuMuc.length + 1).replaceAll('\\', '/'));
-  const html = await readFile(join(thuMuc, 'index.html'), 'utf8');
   const cac = new Map();
   for (const t of ten) cac.set(t, nang(t, await readFile(join(thuMuc, t))));
 
-  const id = new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]));
+  // mọi trang đều được soát link; "Tải lần đầu" chỉ tính cho trang chính
+  const trang = new Map();
+  for (const t of ['index.html', ...ten.filter((x) => /^[^/]+\.html$/.test(x) && x !== 'index.html')]) trang.set(t, await readFile(join(thuMuc, t), 'utf8'));
+  const id = new Map([...trang].map(([t, h]) => [t, new Set([...h.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]))]));
   const taiNgay = new Set(['index.html']);
-  const thuoc = [...html.matchAll(/<(\w+)([^>]*)>/g)].flatMap(([, the, tt]) =>
-    [...tt.matchAll(/\s(href|src|srcset|content)="([^"]*)"/g)].map((m) => ({ the, tt, ten: m[1], gt: m[2] })));
-  for (const { the, tt, ten: k, gt } of thuoc) {
-    if (k === 'content' && !/^https?:/.test(gt)) continue;
-    for (const url of k === 'srcset' ? gt.split(',').map((x) => x.trim().split(/\s+/)[0]) : [gt]) {
-      if (!url || /^(mailto:|data:)/.test(url)) continue;
-      if (/^(https?:)?\/\//.test(url)) {
-        const canonical = the === 'link' && /rel="canonical"/.test(tt);
-        if (the !== 'a' && the !== 'meta' && !canonical) loi.push(`Trang đang tải thứ từ nơi khác: ${url}`);
-        continue;
+  for (const [tenTrang, html] of trang) {
+    const canNgay = (f) => { if (tenTrang === 'index.html') taiNgay.add(f); };
+    const thuoc = [...html.matchAll(/<(\w+)([^>]*)>/g)].flatMap(([, the, tt]) =>
+      [...tt.matchAll(/\s(href|src|srcset|content)="([^"]*)"/g)].map((m) => ({ the, tt, ten: m[1], gt: m[2] })));
+    for (const { the, tt, ten: k, gt } of thuoc) {
+      if (k === 'content' && !/^https?:/.test(gt)) continue;
+      for (const url of k === 'srcset' ? gt.split(',').map((x) => x.trim().split(/\s+/)[0]) : [gt]) {
+        if (!url || /^(mailto:|data:)/.test(url)) continue;
+        if (/^(https?:)?\/\//.test(url)) {
+          const canonical = the === 'link' && /rel="canonical"/.test(tt);
+          if (the !== 'a' && the !== 'meta' && !canonical) loi.push(`Trang đang tải thứ từ nơi khác: ${url}`);
+          continue;
+        }
+        const [duong, phan] = url.split('#');
+        const f = duong ? decodeURIComponent(duong.split('?')[0]).replace(/^\.?\//, '') || 'index.html' : tenTrang;
+        if (phan && id.has(f) && !id.get(f).has(phan)) loi.push(`Link ${url} không dẫn tới phần nào trên trang`);
+        if (!duong) continue;
+        if (!cac.has(f)) loi.push(`Trang cần file "${f}" nhưng không có`);
+        else if (!/loading="lazy"|rel="(icon|modulepreload-lazy)"/.test(tt) && the !== 'source' && k !== 'srcset' && the !== 'a') canNgay(f);
       }
-      if (url.startsWith('#')) { if (url !== '#' && !id.has(url.slice(1))) loi.push(`Link ${url} không dẫn tới phần nào trên trang`); continue; }
-      const f = decodeURIComponent(url.split(/[?#]/)[0]).replace(/^\.?\//, '');
-      if (!cac.has(f)) loi.push(`Trang cần file "${f}" nhưng không có`);
-      else if (!/loading="lazy"|rel="(icon|modulepreload-lazy)"/.test(tt) && the !== 'source' && k !== 'srcset') taiNgay.add(f);
     }
+    for (const m of html.matchAll(/url\(["']?([^"')]+)/g)) if (!m[1].startsWith('data:') && !m[1].startsWith('#')) { if (cac.has(m[1])) canNgay(m[1]); else loi.push(`Trang cần file "${m[1]}" nhưng không có`); }
+    if (dang && /class="thieu"/.test(html)) loi.push('Trang vẫn còn chỗ ghi "cần bổ sung"');
   }
-  for (const m of html.matchAll(/url\(["']?([^"')]+)/g)) if (!m[1].startsWith('data:') && !m[1].startsWith('#')) { if (cac.has(m[1])) taiNgay.add(m[1]); else loi.push(`Trang cần file "${m[1]}" nhưng không có`); }
-  if (dang && /class="thieu"/.test(html)) loi.push('Trang vẫn còn chỗ ghi "cần bổ sung"');
 
   const cong = (loc) => ten.filter(loc).reduce((s, t) => s + cac.get(t), 0);
   const bang = [

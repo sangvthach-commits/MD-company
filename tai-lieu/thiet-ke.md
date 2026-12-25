@@ -164,6 +164,10 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - Đăng ở dịch vụ trang tĩnh miễn phí, chọn cụ thể lúc sắp đăng. Nhóm tự tạo tài khoản.
 - Chỉ có tiếng Việt, nhưng tách nội dung sẵn để thêm tiếng Anh sau.
 
+## Trang "Xem thêm về dự án"
+
+Trang riêng `xem-them.html`: mục mới nhất ở ô lớn, tài liệu xếp thành một tuyến chạy của robot (mỗi mục một điểm dừng), bài báo ở cột bên. Nội dung lấy từ `xemThem` trong `noi-dung.json`, để trống được.
+
 ## 10. Cần nhóm bổ sung
 
 Không chặn việc bắt đầu. Chỗ thiếu ghi "cần bổ sung" trong bản xem thử và phải điền xong hoặc bỏ đi trước khi đăng. Riêng địa chỉ web được để trống, vì đăng lần đầu xong mới có.

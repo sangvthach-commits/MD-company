@@ -1,11 +1,7 @@
 // Phần chạy ngay khi mở trang. Robot 3D, kho mini và robot nhỏ dẫn đường được tải sau.
+import './menu.js';
+
 const goc = document.documentElement;
-const dau = document.querySelector('.dau'), nut = document.querySelector('.mo-menu');
-const mo = (b) => { dau.classList.toggle('mo', b); nut.setAttribute('aria-expanded', b); nut.textContent = b ? 'Đóng' : 'Menu'; };
-nut.hidden = false;
-nut.onclick = () => mo(!dau.classList.contains('mo'));
-dau.querySelector('nav').onclick = (e) => { if (e.target.closest('a')) mo(false); };
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && dau.classList.contains('mo')) { mo(false); nut.focus(); } });
 // Đầu trang trong suốt khi còn nằm trên nền xanh, chuyển trắng khi đã cuộn qua.
 new IntersectionObserver(([v]) => goc.classList.toggle('da-cuon', !v.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(document.querySelector('.mo-dau'));
 

@@ -1,5 +1,5 @@
 // Dựng trang: noi-dung.json + ảnh + src/ → dist/. Chạy: npm run dung, hoặc npm run dang (bản để đăng).
-import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -53,6 +53,29 @@ async function taoAnhChiaSe(thuMuc, hinhRobot) {
 
 const mat = (ten, dam, nguon, them = '') => `@font-face{font-family:${ten};font-weight:${dam};src:${nguon};${them}}`;
 
+// Chép tài liệu và ảnh của trang "Xem thêm". Tên phải khớp từng chữ vì máy chủ thật phân biệt chữ hoa, chữ thường.
+async function chepXemThem(duAn, tam, muc) {
+  const nguon = join(duAn, 'xem-them'), co = await readdir(nguon).catch(() => []), gon = (s) => s.normalize('NFC').toLowerCase();
+  const tep = {}, anh = {};
+  for (const [i, v] of muc.entries()) {
+    for (const ten of [v.tep, v.anh]) if (ten && !co.includes(ten)) {
+      const gan = co.find((x) => gon(x) === gon(ten));
+      throw new Error(`Mục xemThem.muc[${i}]: không thấy file "${ten}" trong thư mục xem-them/. ${gan ? `Có phải là "${gan}"? ` : ''}Tên phải giống hệt, kể cả chữ hoa, chữ thường.`);
+    }
+    if (v.tep) {
+      const b = await readFile(join(nguon, v.tep));
+      await mkdir(join(tam, 'tep'), { recursive: true });
+      await writeFile(join(tam, 'tep', v.tep), b);
+      tep[v.tep] = b.length;
+    }
+    if (v.anh) {
+      const a = await xuLyAnh(join(nguon, v.anh), join(tam, 'tai'), { rong: 960, cao: 600, thuMuc: 'xem-them' });
+      anh[v.anh] = { ...a, webp: `tai/${a.webp}`, jpg: `tai/${a.jpg}` };
+    }
+  }
+  return { tep, anh };
+}
+
 export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false } = {}) {
   const vanBan = await readFile(join(duAn, 'noi-dung.json'), 'utf8');
   const n = docNoiDung(vanBan);
@@ -66,13 +89,14 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
     // nạp lại bản mới nhất khi đang xem thử mà src/ vừa đổi
     const moi = `?${Date.now()}`;
     const { hinhRobot } = await import(pathToFileURL(join(SRC, 'net-ve.mjs')) + moi);
-    const { taoTrang } = await import(pathToFileURL(join(SRC, 'trang.mjs')) + moi);
+    const { taoTrang, taoXemThem } = await import(pathToFileURL(join(SRC, 'trang.mjs')) + moi);
 
     const anh = {};
     for (const v of [...n.nhom.thanhVien, n.nhom.huongDan]) if (v.anh) {
       const a = await xuLyAnh(join(duAn, 'anh', v.anh), join(tam, 'tai'));
       anh[v.anh] = { ...a, webp: `tai/${a.webp}`, jpg: `tai/${a.jpg}` };
     }
+    const xemThem = await chepXemThem(duAn, tam, n.xemThem.muc);
     const chu = [...new Set(ASCII + CHU_VIET + CHU_VIET.toUpperCase() + '–—“”‘’…×°→' + vanBan)].join('');
     const [chu400, tieuDe, tieuDeViet, robotDau, robotTrong, robotDauNho, robotTrongNho, bieuTuong, chiaSe] = await Promise.all([
       taoFont(tam, 400, 'Regular', chu),
@@ -93,6 +117,9 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
     });
     const chinh = Object.keys(js.metafile.outputs).find((f) => /\/chinh-\w+\.js$/.test(f)).split('/').at(-1);
 
+    const jsPhu = await build({ ...chung, entryPoints: { phu: join(SRC, 'phu.js') }, format: 'esm' });
+    const phu = Object.keys(jsPhu.metafile.outputs)[0].split('/').at(-1);
+
     // BVPThay: phông có sẵn trên máy, chỉnh bề rộng cho khớp để chữ không nhảy khi font thật tải xong
     const css = mat('"Be Vietnam Pro"', 400, `url(${chu400}) format("woff2")`, 'font-display:swap')
     + mat('Archivo', 600, `url(${tieuDe}) format("woff2")`, 'font-display:swap;unicode-range:U+0-FF,U+2000-206F')
@@ -102,7 +129,9 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
     + await readFile(join(SRC, 'kieu.css'), 'utf8');
     const { code } = await transform(css, { loader: 'css', minify: true, target: 'es2022' });
 
-    await writeFile(join(tam, 'index.html'), taoTrang(n, { css: code.trim(), js: `tai/${chinh}`, anh, xemThu: !dang, bam: { chu400, tieuDe, tieuDeViet, robotDau, robotTrong, robotDauNho, robotTrongNho, bieuTuong, chiaSe } }));
+    const trang = { css: code.trim(), xemThu: !dang, bam: { chu400, tieuDe, tieuDeViet, robotDau, robotTrong, robotDauNho, robotTrongNho, bieuTuong, chiaSe } };
+    await writeFile(join(tam, 'index.html'), taoTrang(n, { ...trang, js: `tai/${chinh}`, anh }));
+    await writeFile(join(tam, 'xem-them.html'), taoXemThem(n, { ...trang, js: `tai/${phu}`, ...xemThem }));
     const kq = await kiemTraDist(tam, { dang });
     if (dang && kq.loi.length) throw new Error(`Chưa đăng được:\n${kq.loi.map((x) => `  • ${x}`).join('\n')}`);
     await rm(ra, { recursive: true, force: true, maxRetries: 5 });
