@@ -70,7 +70,7 @@ ${QUA}<ul class="viec">${n.chucNang.muc.map((m) => `<li data-ke="hop">${hinhChuc
 <p class="tin" role="status">Chạm vào một kệ để gọi robot tới lấy, hoặc chạm vào lối đi để đặt vật cản.</p></div>
 <ol class="bang-lenh" aria-label="Lệnh của từng robot">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<li><b>${i}</b><span>Chưa có lệnh</span><span>Đang ở ô sạc</span></li>`).join('')}</ol>
 <noscript><p>Hãy bật JavaScript trong trình duyệt để chơi thử phần này.</p></noscript></div>
-<p class="ghi-chu" data-ke>${t(n.kho.ghiChu)}</p>${QUA}</div></section>
+${QUA}</div></section>
 
 <section class="phan-lo-trinh" id="lo-trinh"><div class="khuon"><h2 data-ke>${t(n.loTrinh.tieuDe)}</h2>
 <ol class="tram">${n.loTrinh.muc.map((m) => `<li>${QUA}<div data-ke><h3>${t(m.ten)}</h3><p>${t(m.moTa)}</p></div></li>`).join('')}</ol>

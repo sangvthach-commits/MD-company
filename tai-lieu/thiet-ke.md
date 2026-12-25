@@ -114,7 +114,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - Mỗi nhịp, robot đợi lâu nhất chọn ô trước, robot chắn đường phải tránh ra. Robot đứng yên quá lâu thì nhường lượt.
 - Chạm vào kệ để gọi robot tới lấy. Chạm vào lối đi để đặt hoặc bỏ vật cản, các robot tính lại đường.
 - Có nút tạm dừng. Ngừng vẽ khi cuộn đi chỗ khác. Máy đặt "giảm chuyển động" thì kho đứng yên tới khi bấm Chạy.
-- Ghi rõ đây là mô phỏng cho hướng phát triển, không phải phần mềm của robot thật.
+- Dòng ghi chú "đây là mô phỏng" dưới kho đã bỏ theo ý nhóm (26/12/2026).
 
 ## 6. Mục tiêu tối ưu, đo được
 

@@ -81,7 +81,7 @@ const KHUON = {
   matSan: { cau: 'chu' },
   robot: { tieuDe: 'chu', loiDan: 'chu', ghiChu: 'chu', linhKien: [{ ma: 'chu', ten: 'chu', congDung: 'chu' }] },
   chucNang: { tieuDe: 'chu', loiDan: 'chu', muc: [{ ma: 'chu', ...MUC }] },
-  kho: { tieuDe: 'chu', loiDan: 'chu', ghiChu: 'chu' },
+  kho: { tieuDe: 'chu', loiDan: 'chu' },
   huongPhatTrien: { tieuDe: 'chu', muc: [MUC] },
   loTrinh: { tieuDe: 'chu', muc: [MUC] },
   nhom: { tieuDe: 'chu', loiDan: 'chu', thanhVien: [NGUOI], huongDan: NGUOI },

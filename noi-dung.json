@@ -44,8 +44,7 @@
   },
   "kho": {
     "tieuDe": "Một kho, nhiều robot",
-    "loiDan": "Hệ thống gửi lệnh cho robot đang rảnh: lấy kệ nào, giao tới trạm nào. Robot tới đúng kệ đó, nâng cả kệ mang tới trạm, rồi trả về chỗ cũ. Các robot tự nhường đường để không chạm nhau.",
-    "ghiChu": "Mô phỏng trên trình duyệt để hình dung hướng nhiều robot phối hợp mà nhóm muốn phát triển. Đây không phải phần mềm của robot thật."
+    "loiDan": "Hệ thống gửi lệnh cho robot đang rảnh: lấy kệ nào, giao tới trạm nào. Robot tới đúng kệ đó, nâng cả kệ mang tới trạm, rồi trả về chỗ cũ. Các robot tự nhường đường để không chạm nhau."
   },
   "huongPhatTrien": {
     "tieuDe": "Sau phiên bản đầu tiên",

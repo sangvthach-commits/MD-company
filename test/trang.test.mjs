@@ -25,7 +25,7 @@ test('mọi chữ trong nội dung đều có trên trang khi chưa chạy JavaS
   for (const g of goc.loTrinh.muc) { thay(g.ten); thay(g.moTa); }
   for (const g of goc.chucNang.muc) thay(g.ten);
   for (const g of goc.huongPhatTrien.muc) thay(g.ten);
-  thay('Đây không phải phần mềm của robot thật.');
+  assert.ok(!h.includes('Mô phỏng trên trình duyệt'), 'đã bỏ dòng ghi chú dưới kho');
 });
 test('kho mini có sẵn nút, dòng trạng thái và khung vẽ, để trang không nhảy khi mã tải xong', () => {
   const kho = tao().split('id="kho-khung"')[1].split('</section>')[0];
