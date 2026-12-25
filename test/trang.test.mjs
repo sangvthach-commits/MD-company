@@ -44,7 +44,7 @@ test('mỗi linh kiện là một nút để chỉ lên robot, đủ tên và c�
   const h = tao();
   for (const l of goc.robot.linhKien) assert.match(h, new RegExp(`<button[^>]*data-ma="${l.ma}" data-chi="${l.ma}"[^>]*><span[^>]*>[^<]+</span><span[^>]*>[^<]+</span></button>`));
 });
-test('nói rõ robot nhỏ trên trang chỉ là minh họa', () => { const h = tao(); assert.ok(h.includes(goc.matSan.cau)); assert.match(h, /id="nut-mat-san"[^>]*hidden/); });
+test('nói rõ robot nhỏ trên trang chỉ là minh họa', () => { const h = tao(); assert.ok(h.includes(goc.matSan.cau)); });
 test('không tải gì từ nơi khác', () => assert.equal(dem(tao(), /(?:src|href)="(?:https?:)?\/\//g), 0));
 test('id không trùng nhau', () => { const id = [...tao().matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(id).size, id.length); });
 test('ký tự đặc biệt trong nội dung không phá trang', () => {
@@ -83,4 +83,9 @@ test('màn hình đầu không có nút, không có dòng ghi chú', () => {
   const dau = tao().match(/<section class="mo-dau[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(dau, /<button|<a /);
   assert.doesNotMatch(readFileSync('src/robot/robot3d.js', 'utf8'), /Bấm (vào robot|chấm)/);
+});
+
+test('không còn nút và chế độ "Xem trang như robot thấy"', () => {
+  assert.doesNotMatch(tao(), /nut-mat-san|như robot thấy|Trở lại bình thường/);
+  for (const f of ['src/duong/duong.js', 'src/kieu.css']) assert.doesNotMatch(readFileSync(f, 'utf8'), /nhin-robot|nut-mat-san|o-kin|ke-hang/, f);
 });

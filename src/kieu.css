@@ -70,6 +70,8 @@ html:has(.hop[open]){overflow:hidden}
 .hop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden}
 dialog.hop .robot3d{position:absolute;inset:0;width:auto;margin:0;aspect-ratio:auto}
 .hop canvas{touch-action:none;outline-offset:-6px;mask:none!important}
+.hop canvas[data-tro=""]{cursor:default}
+.hop canvas[data-tro=ban]:not(:active){cursor:grab}
 @media(min-aspect-ratio:3/2){.hop .chu-thich{left:auto;right:8%;bottom:auto;top:50%;translate:0 -50%;font-size:1.1rem}}
 @media(max-aspect-ratio:3/2){.hop .chu-thich{bottom:9%}}
 .dong{position:absolute;top:1rem;right:var(--le);width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:#fff;cursor:pointer}
@@ -110,7 +112,6 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,4.4vw,4.4rem);line-height:1.1;let
 .lon{font-size:clamp(1.2rem,1.75vw,1.55rem);line-height:1.6;max-width:44rem}
 .lon p+p{margin-top:1.1em}
 .mat-san{grid-column:3;grid-row:2;align-self:end;color:var(--phu)}
-.mat-san .nut{margin-top:1.3rem}
 
 .dau-muc{max-width:42rem}
 .dau-muc h2+p{margin-top:1.1rem;font-size:1.125rem;color:var(--phu)}
@@ -195,14 +196,6 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 .du-kien{stroke-width:2;opacity:.3}
 .da-di{stroke-width:3.5;stroke-linecap:round}
 .xe{width:2.9rem;margin:-1.16rem 0 0 -1.45rem}
-.lop-duong path:is(.o-kin,.ke-hang){fill:url(#mau-duong);opacity:0;transition:opacity .3s}
-.nhin-robot .lop-duong .o-kin{opacity:.16}
-.nhin-robot .lop-duong .ke-hang{opacity:.3}
-[data-ke]{transition:opacity .3s}
-.nhin-robot [data-ke]:not(.mat-san){opacity:.14}
-.nhin-robot .mat-san p{opacity:.14}
-.nhin-robot .mat-san{min-height:var(--cao,0)}
-.nhin-robot #nut-mat-san{position:fixed;z-index:9;left:50%;bottom:1.5rem;transform:translateX(-50%);margin:0;border-color:#fff;white-space:nowrap}
 
 @media(min-width:700px){.mo-menu{display:none}}
 @media(min-width:700px){:root{--le:clamp(3.9rem,4.6vw,5rem)}}

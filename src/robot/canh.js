@@ -1,4 +1,5 @@
 // Góc máy và chuyển động, tách khỏi phần vẽ để kiểm tra được bằng phép tính.
+import { tuThe } from './bo-phan.js';
 import { nhan, nhin, phoiCanh } from './ma-tran.js';
 
 export const GOC_NHIN = .42;
@@ -26,14 +27,20 @@ export function tienToi(hienTai, dich, dt) {
   return Math.abs(dich - moi) < .001 ? dich : moi;
 }
 
-// Bấm vào robot thì đổi lần lượt: đang nâng hàng, xem bên trong, hạ hàng, rồi lại nâng.
-export const viecKe = (dangLam) => ({ nang: 'mo', mo: '', '': 'nang' })[dangLam];
+// Kín màn hình: bấm thùng hàng thì nâng hoặc hạ, bấm thân robot thì mở hoặc đóng vỏ, bấm chỗ khác thì giữ nguyên.
+export function viecKe(lam, trung) {
+  if (trung === 'than') return lam === 'mo' ? '' : 'mo';
+  if (trung === 'thung' && lam !== 'mo') return lam ? '' : 'nang';
+  return lam;
+}
 // Bấm chứ không phải kéo: tay gần như đứng yên từ lúc ấn tới lúc thả.
 export const laBam = ([x0, y0], [x, y]) => Math.hypot(x - x0, y - y0) < 8;
 
 // Số điểm ảnh vẽ cho mỗi điểm màn hình: nét tới gấp đôi, nhưng cả hình không quá 4 triệu điểm cho nhẹ máy.
 export const doNet = (rong, cao, matDo) => Math.min(matDo, 2, Math.sqrt(4e6 / (rong * cao)));
 
+// Góc vừa phóng to: nhìn thẳng mặt trước, hơi từ trên xuống.
+export const GOC_TRUOC = { xoay: 0, cao: .11 };
 // Góc mở vỏ khi kín màn hình: các chấm linh kiện tách xa nhau nhất.
 export const GOC_MO = { xoay: -1, cao: .4 };
 // Phóng to từng linh kiện: tâm nhìn x y z, nửa bề rộng cần thấy (tam), nửa cạnh vùng giữ rõ (a b c), và hướng nhìn không bị vỏ che.
@@ -74,4 +81,33 @@ export function mayQuay({ mo, xoay, cao: nghieng, gan = 0, x = 0, y = 0, z = 0, 
   const [hang, lech] = tiLe > 1.5 ? [0, -.24] : [1, .24];
   for (let i = 0; i < 16; i += 4) V[i + hang] += lech * gan * V[i + 3];
   return { V, mat };
+}
+
+// Những khối hộp bao quanh mô hình ở một tư thế: [tên phần, x y z nhỏ nhất, x y z lớn nhất].
+function khoiBam({ nang, mo }) {
+  const { vo, mam, ke } = tuThe(nang, mo), hop = (ten, x, y0, y1, z, dx = 0, dz = 0) => [ten, [dx - x, y0, dz - z], [dx + x, y1, dz + z]];
+  const than = [hop('than', 3.2, .72 + vo, 2.42 + vo, 2.6), hop('than', 1.32, 2.2 + vo, mam + .08, 1.22), hop('than', 2.95, .5, 1.75, 2.3)];
+  for (const x of [-2.6, 2.6]) than.push(hop('than', .32, 0, .54, 2.35, x));
+  if (mo >= .5) return than; // mở vỏ thì bàn và thùng hàng đã ẩn đi
+  for (const x of [-3.95, 3.95]) for (const z of [-2.35, 2.35]) than.push(hop('ban', .35, 0, 3.1 + ke, .35, x, z));
+  return [...than, hop('ban', 4.3, 2.9 + ke, 3.4 + ke, 2.7), hop('thung', 2.35, 3.4 + ke, 5.02 + ke, 1.75)];
+}
+
+// Điểm bấm (u v trong khoảng -1 tới 1) chạm phần nào gần mắt nhất: 'thung', 'than', 'ban', hoặc '' nếu ra ngoài mô hình.
+export function trungGi(may, tiLe, [u, v]) {
+  const { V, mat } = mayQuay(may, tiLe), hang = (i) => [V[i], V[i + 4], V[i + 8]];
+  const w = hang(3), [m, n] = [[0, u], [1, v]].map(([i, k]) => hang(i).map((s, j) => s - k * w[j]));
+  // tia nhìn là giao của hai mặt phẳng qua mắt và điểm bấm
+  let d = [m[1] * n[2] - m[2] * n[1], m[2] * n[0] - m[0] * n[2], m[0] * n[1] - m[1] * n[0]];
+  if (d[0] * w[0] + d[1] * w[1] + d[2] * w[2] < 0) d = d.map((s) => -s);
+  let gan = Infinity, trung = '';
+  for (const [ten, a, b] of khoiBam(may)) {
+    let vao = 0, ra = gan;
+    for (let i = 0; i < 3; i++) {
+      const t = 1 / (d[i] || 1e-9), p = (a[i] - mat[i]) * t, q = (b[i] - mat[i]) * t;
+      vao = Math.max(vao, Math.min(p, q)); ra = Math.min(ra, Math.max(p, q));
+    }
+    if (vao < ra) { gan = vao; trung = ten; }
+  }
+  return trung;
 }

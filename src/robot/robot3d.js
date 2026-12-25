@@ -1,10 +1,10 @@
 // Phần điều khiển robot 3D: phóng to, kéo, nâng, mở vỏ, chỉ tên linh kiện. Việc vẽ nằm ở ve-robot.js, chỉ vẽ khi có gì đó thay đổi.
 import { DIEM } from './bo-phan.js';
-import { DAU, doNet, GAN, gioiHan, gocGan, GOC_MO, laBam, mayQuay, muiTen, tienToi, viecKe } from './canh.js';
+import { DAU, doNet, GAN, gioiHan, gocGan, GOC_MO, laBam, mayQuay, GOC_TRUOC, muiTen, tienToi, trungGi, viecKe } from './canh.js';
 import { chieu } from './ma-tran.js';
 import { taoToanMan } from './toan-man.js';
 
-const NHAN = ['Nhấn Enter để phóng to toàn màn hình.', 'Nhấn Enter để lần lượt xem bên trong, hạ hàng, nâng hàng. Nhấn Esc để đóng.']
+const NHAN = ['Nhấn Enter để phóng to toàn màn hình.', 'Nhấn Enter để mở hoặc đóng vỏ, phím cách để nâng hoặc hạ thùng hàng. Nhấn Esc để đóng.']
   .map((viec) => `Mô hình 3D robot MD BOT V1. ${viec} Dùng phím mũi tên để xoay.`);
 
 const taoTranh = () => {
@@ -41,7 +41,7 @@ export function gan(khung) {
   const it = matchMedia('(prefers-reduced-motion: reduce)');
   let lam = khung.dataset.san;
   const gio = { ...DAU, nang: +(lam === 'nang'), mo: +(lam === 'mo'), gan: 0, x: 0, y: 0, z: 0, a: 1, b: 1, c: 1, tam: 1 }, dich0 = { ...gio };
-  let tranh = taoTranh(), guiVe, xin = 0, luc = 0, rong = 1, dai = 1, chon = '', goc, daVe; // goc: góc nhìn trước khi phóng to linh kiện
+  let tranh = taoTranh(), guiVe, xin = 0, luc = 0, rong = 1, dai = 1, chon = '', goc, gocDong, daVe; // goc: góc nhìn trước khi phóng to linh kiện, gocDong: trước khi mở vỏ
 
   // hiện mô hình khi đã có cả phần vẽ lẫn kích thước khung
   const hien = () => { if (guiVe && rong > 1) ve(); };
@@ -53,7 +53,7 @@ export function gan(khung) {
 
   const doiCanh = (viec) => {
     dat(viec);
-    Object.assign(dich0, toan.dangMo() ? GOC_MO : DAU);
+    Object.assign(dich0, toan.dangMo() ? GOC_TRUOC : DAU);
     dich0.xoay = gocGan(gio.xoay, dich0.xoay);
     tranh.setAttribute('aria-label', NHAN[+toan.dangMo()]);
     tranh.focus({ preventScroll: true });
@@ -61,7 +61,7 @@ export function gan(khung) {
   const toan = taoToanMan(khung, {
     // đo lại khung, vẽ, rồi báo khi hình mới đã lên; quá lâu thì cứ đi tiếp
     veXong: () => new Promise((duoc) => { daVe = duoc; setTimeout(duoc, 300); doKhung(); }),
-    khiMo: () => doiCanh('mo'),
+    khiMo: () => doiCanh(''),
     khiDong: () => doiCanh(khung.dataset.san),
   });
   const diem = Object.keys(DIEM).map((ma) => {
@@ -140,21 +140,44 @@ export function gan(khung) {
   for (const a of vung.querySelectorAll('[data-chi]')) a.addEventListener('click', () => { if (!vung.classList.contains('co-3d')) return; if (chon === a.dataset.chi) thoi(); else dat('mo', a.dataset.chi); });
 
   const xoayThem = (x, y) => { Object.assign(dich0, gioiHan(GAN[chon], { xoay: dich0.xoay + x, cao: dich0.cao + y })); chay(); };
-  // Đang phóng to linh kiện: bấm là lùi ra. Ở trong trang: bấm là phóng to. Đang toàn màn hình: bấm là đổi việc.
-  const bam = () => { if (chon) thoi(); else if (toan.dangMo()) dat(viecKe(lam)); else if (vung.classList.contains('co-3d')) toan.mo(); };
-  let keo, an;
+  // Ở trong trang: bấm là phóng to toàn màn hình.
+  // Kín màn hình: bấm thùng hàng thì nâng hạ, bấm thân robot thì mở hoặc đóng vỏ, ra ngoài mô hình thì không có gì xảy ra.
+  // Đang phóng to linh kiện: bấm vào mô hình là lùi ra.
+  function bam(trung) {
+    if (!toan.dangMo()) { if (chon) thoi(); else if (vung.classList.contains('co-3d')) toan.mo(); return; }
+    if (!trung || trung === 'ban') return;
+    if (chon) return thoi();
+    const viec = viecKe(lam, trung);
+    if (viec === lam) return;
+    if (viec === 'mo') { gocDong = { xoay: dich0.xoay, cao: dich0.cao }; Object.assign(dich0, GOC_MO); }
+    else if (lam === 'mo') Object.assign(dich0, gocDong);
+    dich0.xoay = gocGan(gio.xoay, dich0.xoay);
+    dat(viec);
+  }
+  // Con trỏ đang ở phần nào của mô hình.
+  const cham = (e) => {
+    const { left, top, width, height } = tranh.getBoundingClientRect();
+    return trungGi(gio, rong / dai, [2 * (e.clientX - left) / width - 1, 1 - 2 * (e.clientY - top) / height]);
+  };
+  let keo, an, trung;
   const ganTay = () => {
-    tranh.onpointerdown = (e) => { if (e.button) return; keo = an = [e.clientX, e.clientY]; tranh.setPointerCapture(e.pointerId); };
+    tranh.onpointerdown = (e) => {
+      if (e.button) return;
+      trung = toan.dangMo() ? cham(e) : '';
+      if (toan.dangMo() && !trung) return; // ấn ra ngoài mô hình thì không bấm, không xoay
+      keo = an = [e.clientX, e.clientY]; tranh.setPointerCapture(e.pointerId);
+    };
     tranh.onpointermove = (e) => {
+      if (!keo && toan.dangMo()) tranh.dataset.tro = cham(e); // để đổi hình con trỏ
       if (!keo || (an && laBam(an, [e.clientX, e.clientY]))) return;
       an = null;
       xoayThem((keo[0] - e.clientX) * .009, e.pointerType === 'mouse' || toan.dangMo() ? (e.clientY - keo[1]) * .005 : 0);
       keo = [e.clientX, e.clientY];
     };
-    tranh.onpointerup = () => { if (an) bam(); keo = an = null; };
+    tranh.onpointerup = () => { if (an) bam(trung); keo = an = null; };
     tranh.onpointercancel = () => { keo = an = null; };
     tranh.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) bam(); return; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) bam(e.key === ' ' ? 'thung' : 'than'); return; }
       const d = { ArrowLeft: [.25, 0], ArrowRight: [-.25, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
       if (!d) return;
       e.preventDefault();

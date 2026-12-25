@@ -50,8 +50,7 @@ ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href=
 
 <section class="vi-sao"><div class="khuon"><h2 data-ke>${t(n.viSao.tieuDe)}</h2>
 <div class="lon" data-ke>${n.viSao.doan.map((d) => `<p>${t(d)}</p>`).join('')}</div>
-<div class="mat-san" data-ke><p>${t(n.matSan.cau)}</p>
-<button class="nut" type="button" id="nut-mat-san" aria-pressed="false" data-tat="${t(n.matSan.nutTat)}" hidden>${t(n.matSan.nut)}</button></div></div></section>
+<div class="mat-san" data-ke><p>${t(n.matSan.cau)}</p></div></div></section>
 
 <section class="phan-robot" id="robot"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.robot.tieuDe)}</h2><p>${t(n.robot.loiDan)}</p></div>
 <div class="robot3d" id="robot-trong" data-san="" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="Robot MD BOT V1 đứng dưới gầm một chiếc kệ có thùng hàng" loading="lazy"></div>${QUA}

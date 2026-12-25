@@ -16,7 +16,7 @@ const nghi = () => globalThis.scheduler?.yield?.() ?? new Promise((xong) => setT
 function khungBao(e, dx, dy) {
   let ds = [e.getBoundingClientRect()];
   if (e.dataset.ke !== 'hop') {
-    // offsetParent rỗng là nút đang nổi cố định trên màn hình, không nằm trên mặt sàn
+    // offsetParent rỗng là phần đang ẩn, không nằm trên mặt sàn
     ds = [...e.querySelectorAll('img,button')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect());
     const di = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), r = document.createRange();
     while (di.nextNode()) { if (!di.currentNode.parentElement.offsetParent) continue; r.selectNodeContents(di.currentNode); ds.push(...r.getClientRects()); }
@@ -29,12 +29,10 @@ function khungBao(e, dx, dy) {
 
 export function gan() {
   const goc = document.documentElement, it = matchMedia('(prefers-reduced-motion: reduce)');
-  const nut = document.getElementById('nut-mat-san'), chuNut = nut.textContent;
   const lop = document.createElement('div');
   lop.className = 'lop-duong'; lop.setAttribute('aria-hidden', 'true');
   const svg = the('svg', {}, lop), mau = the('linearGradient', { id: 'mau-duong', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: 0 }, the('defs', {}, svg));
   const son = 'url(#mau-duong)';
-  const oKin = the('path', { class: 'o-kin', fill: son }, svg), keHang = the('path', { class: 'ke-hang', fill: son }, svg);
   const mo = the('path', { class: 'du-kien', stroke: son }, svg), dam = the('path', { class: 'da-di', stroke: son }, svg);
   // tia quét cũng là SVG: khung canvas làm trang đứng chờ phần đồ họa khởi động (đo được tới 119 ms)
   const tia = the('svg', { class: 'tia' }, lop), cham = the('path', { stroke: son }, tia);
@@ -44,7 +42,7 @@ export function gan() {
   lop.append(xe);
   document.body.append(lop);
 
-  let d = null, luoi = null, lan = 0, khoi = [], tram = [], s = 0, dich = 0, xin = 0, luc = 0, cao = 1, tam = 150;
+  let d = null, lan = 0, khoi = [], tram = [], s = 0, dich = 0, xin = 0, luc = 0, cao = 1, tam = 150;
 
   async function tinh() {
     const lanNay = ++lan, hep = innerWidth < 700, dx = scrollX, dy = scrollY, r = hep ? 15 : 22;
@@ -64,7 +62,7 @@ export function gan() {
     await nghi();
     if (lanNay !== lan) return;
     const { t } = b.value;
-    luoi = b.value.luoi; cao = caoMoi; khoi = khoiMoi; tram = tramMoi;
+    cao = caoMoi; khoi = khoiMoi; tram = tramMoi;
     lop.classList.toggle('khong-duong', !t);
     if (!t) { d = null; cancelAnimationFrame(xin); xin = luc = 0; return; }
     const tiLe = d ? s / d.tong : 0;
@@ -80,26 +78,10 @@ export function gan() {
     const p = duongSvg(t, hep ? 14 : 26);
     mo.setAttribute('d', p); dam.setAttribute('d', p);
     dam.setAttribute('pathLength', 1); dam.setAttribute('stroke-dasharray', '1 1');
-    keHang.setAttribute('d', khoi.map((k) => `M${k.x | 0} ${k.y | 0}h${k.w | 0}v${k.h | 0}h-${k.w | 0}z`).join(''));
-    veO();
     tam = hep ? 90 : 150;
     tia.setAttribute('width', tam * 2); tia.setAttribute('height', tam * 2);
     nham();
     ve();
-  }
-
-  // Lưới ô chỉ hiện khi bật "Xem trang như robot thấy", nên tới lúc đó mới vẽ.
-  function veO() {
-    if (!luoi || !goc.classList.contains('nhin-robot')) return;
-    // gộp các ô kín liền nhau trên một hàng thành một vệt để hình vẽ nhẹ
-    let v = '';
-    for (let h = 0; h < luoi.hang; h++) for (let c = 0; c < luoi.cot; c++) {
-      if (!luoi.kin[h * luoi.cot + c]) continue;
-      const tu = c;
-      while (c < luoi.cot && luoi.kin[h * luoi.cot + c]) c++;
-      v += `M${tu * luoi.o} ${h * luoi.o}h${(c - tu) * luoi.o - 1}v${luoi.o - 1}h-${(c - tu) * luoi.o - 1}z`;
-    }
-    oKin.setAttribute('d', v);
   }
 
   function nham() {
@@ -132,12 +114,6 @@ export function gan() {
     if (!xin) luc = 0;
   }
 
-  const khungNut = nut.closest('.mat-san');
-  // nút rời chỗ để nổi trên màn hình, nên giữ nguyên chiều cao cũ cho trang khỏi nhảy
-  const datMatSan = (bat) => { if (bat) khungNut.style.setProperty('--cao', `${khungNut.offsetHeight}px`); goc.classList.toggle('nhin-robot', bat); veO(); nut.setAttribute('aria-pressed', bat); nut.textContent = bat ? nut.dataset.tat : chuNut; };
-  nut.hidden = false;
-  nut.onclick = () => datMatSan(!goc.classList.contains('nhin-robot'));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && goc.classList.contains('nhin-robot')) datMatSan(false); });
   addEventListener('scroll', nham, { passive: true });
   let hen;
   new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(tinh, 120); }).observe(document.querySelector('main'));

@@ -78,7 +78,7 @@ const KHUON = {
   trang: { tieuDe: 'chu', moTa: 'chu', diaChi: 'trong' },
   moDau: { tieuDe: 'chu', loiDan: 'chu', trangThai: 'chu' },
   viSao: { tieuDe: 'chu', doan: ['chu'] },
-  matSan: { cau: 'chu', nut: 'chu', nutTat: 'chu' },
+  matSan: { cau: 'chu' },
   robot: { tieuDe: 'chu', loiDan: 'chu', ghiChu: 'chu', linhKien: [{ ma: 'chu', ten: 'chu', congDung: 'chu' }] },
   chucNang: { tieuDe: 'chu', loiDan: 'chu', muc: [{ ma: 'chu', ...MUC }] },
   kho: { tieuDe: 'chu', loiDan: 'chu', ghiChu: 'chu' },

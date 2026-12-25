@@ -53,7 +53,6 @@ Mỗi cách được đóng gói thử và đo dung lượng sau khi nén (brotl
 
 - Các khối nội dung đóng vai kệ hàng. Robot nhỏ nhìn từ trên xuống đi từ màn hình đầu tới "bến" ở phần Liên hệ khi người xem cuộn trang.
 - Đường đi được tính thật bằng thuật toán A* trên bố cục đang hiện, nên mỗi cỡ màn hình có một đường khác nhau. Đổi cỡ cửa sổ thì tính lại.
-- Nút **"Xem trang như robot thấy"** làm mờ chữ và hiện các ô bị chiếm cùng đường đi. Đây là cách giải thích đề tài mà không cần đoạn văn dài.
 - Có dòng chữ nói rõ đây là minh họa chạy trong trình duyệt, không phải phần mềm của robot thật.
 - Chỉ có một điểm nhấn này. Mọi thứ xung quanh giữ yên: không thẻ bo góc đổ bóng, không dải màu chuyển, không hiệu ứng trồi lên khi cuộn.
 
@@ -63,7 +62,7 @@ Mỗi cách được đóng gói thử và đo dung lượng sau khi nén (brotl
 
 Thanh trên cùng: logo, Robot, Kho mini, Lộ trình, Nhóm, Liên hệ.
 
-1. **Mở đầu, sàn xanh.** Robot 3D lớn đứng giữa, vỏ trắng, đang chở thùng hàng. Không có nút, không ghi chú: bấm vào robot thì nó phóng to ra toàn màn hình và tương tác được (mở vỏ, hạ hàng, nâng hàng, xoay). Ở đó bấm chấm tròn nào thì máy quay tiến lại linh kiện đó, có mũi tên nối tới ô chú thích, các phần khác mờ đi. Câu giới thiệu nằm góc dưới bên trái. Vạch đường trắng chạy từ gầm robot xuống phần dưới.
+1. **Mở đầu, sàn xanh.** Robot 3D lớn đứng giữa, vỏ trắng, đang chở thùng hàng. Không có nút, không ghi chú: bấm vào robot thì nó phóng to ra toàn màn hình, nhìn thẳng mặt trước, vỏ đóng. Ở đó chỉ bấm vào mô hình mới có tác dụng: bấm thùng hàng thì nâng, bấm nữa thì hạ; bấm thân robot thì mở vỏ, bấm thân lần nữa thì đóng; kéo trên mô hình thì xoay; bấm hoặc kéo ra ngoài thì không có gì xảy ra. Vỏ đang mở, bấm chấm tròn nào thì máy quay tiến lại linh kiện đó, có mũi tên nối tới ô chú thích, các phần khác mờ đi. Câu giới thiệu nằm góc dưới bên trái. Vạch đường trắng chạy từ gầm robot xuống phần dưới.
 2. **Vì sao.** Đoạn chữ lớn, lệch trái, chừa lối đi bên phải.
 3. **Bên trong robot.** Robot đóng vỏ đứng dưới gầm kệ có thùng hàng, bên cạnh là bảng 6 linh kiện, không có nút. Bấm vào dòng nào thì robot mở vỏ, phóng to đúng linh kiện đó kèm mũi tên và ô chú thích; bấm lại thì về hình ban đầu.
 4. **Bốn chức năng mục tiêu.** Bốn khối đặt so le như kệ trong kho, robot luồn qua giữa.

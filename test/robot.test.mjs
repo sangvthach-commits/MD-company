@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chieu, dich, nhan, nhin, phoiCanh, xoayZ } from '../src/robot/ma-tran.js';
 import { dia, hop } from '../src/robot/hinh-khoi.js';
-import { DAU, GOC_NHIN, khoangCachVua, KHUNG, matNhin, mayQuay, tienToi, viecKe, laBam, doNet, GAN, GOC_MO, gocGan, gioiHan, muiTen } from '../src/robot/canh.js';
+import { DAU, GOC_NHIN, khoangCachVua, KHUNG, matNhin, mayQuay, tienToi, viecKe, laBam, doNet, GAN, GOC_MO, gocGan, gioiHan, muiTen, GOC_TRUOC, trungGi } from '../src/robot/canh.js';
 import { DIEM, boPhan, tuThe } from '../src/robot/bo-phan.js';
 
 test('ma trận: dịch, xoay, nhân đúng thứ tự', () => {
@@ -74,10 +74,11 @@ test('các bộ phận nằm trong khung nhìn; mâm nâng đội đúng mặt b
   for (const m of Object.values(b)) assert.ok(m.v.length % 10 === 0 && m.v.length / 10 < 65536 && m.i.every((i) => i < m.v.length / 10));
 });
 
-test('bấm vào robot thì lần lượt: xem bên trong, hạ hàng, nâng hàng', () => {
-  assert.equal(viecKe('nang'), 'mo');
-  assert.equal(viecKe('mo'), '');
-  assert.equal(viecKe(''), 'nang');
+test('bấm thùng hàng thì nâng rồi hạ, bấm thân thì mở rồi đóng, bấm chỗ khác thì giữ nguyên', () => {
+  assert.equal(viecKe('', 'thung'), 'nang'); assert.equal(viecKe('nang', 'thung'), '');
+  assert.equal(viecKe('', 'than'), 'mo'); assert.equal(viecKe('nang', 'than'), 'mo'); assert.equal(viecKe('mo', 'than'), '');
+  for (const lam of ['', 'nang', 'mo']) for (const ngoai of ['', 'ban']) assert.equal(viecKe(lam, ngoai), lam);
+  assert.equal(viecKe('mo', 'thung'), 'mo'); // đang mở vỏ thì chỉ thân robot mới đóng được
 });
 test('kéo để xoay không bị tính là bấm, tay run nhẹ vẫn là bấm', () => {
   assert.ok(laBam([100, 100], [104, 103]));
@@ -162,4 +163,47 @@ test('xoay tới linh kiện theo đường ngắn nhất', () => {
   assert.ok(Math.abs(gocGan(.6, .6 + 4 * Math.PI) - .6) < 1e-9);
   assert.ok(Math.abs(gocGan(-3, 3) - (3 - 2 * Math.PI)) < 1e-9);
   assert.ok(Math.abs(gocGan(20, .5) - 20) <= Math.PI);
+});
+
+// Điểm trong không gian nằm ở đâu trên màn hình, rồi hỏi xem bấm vào đó là trúng gì.
+const bamVao = (may, tiLe, diem) => trungGi(may, tiLe, chieu(mayQuay(may, tiLe).V, diem));
+test('bấm trúng gì: đúng thùng hàng, thân robot, bàn, hay khoảng trống, từ mọi phía và cả lúc đang nâng', () => {
+  for (const [r, c] of Object.values(TI_LE)) for (const nang of [0, .5, 1]) for (let xoay = -3.1; xoay < 3.2; xoay += .31) for (const cao of [.1, .3, .7]) {
+    const may = { mo: 0, nang, xoay, cao }, k = tuThe(nang, 0).ke, noi = `${r} ${nang} ${xoay.toFixed(2)} ${cao}`;
+    assert.equal(bamVao(may, r / c, [0, 4.2 + k, 0]), 'thung', noi);
+    for (const goc of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) assert.equal(trungGi(may, r / c, goc.map((v) => v * .97)), '', noi);
+  }
+  const truoc = { mo: 0, nang: 0, ...GOC_TRUOC };
+  for (const [r, c] of Object.values(TI_LE)) {
+    assert.equal(bamVao(truoc, r / c, [0, 1.5, 2.5]), 'than'); assert.equal(bamVao(truoc, r / c, [2.8, 1.2, 2.5]), 'than');
+    assert.equal(bamVao(truoc, r / c, [3.95, 1.5, 2.5]), 'ban'); assert.equal(bamVao(truoc, r / c, [3.4, 3.4, 2]), 'ban');
+    assert.equal(bamVao(truoc, r / c, [0, 5.6, 0]), '', 'phía trên thùng'); assert.equal(bamVao(truoc, r / c, [5, 1, 2.5]), '', 'bên cạnh bàn');
+  }
+});
+test('bấm trúng gì khi mở vỏ: vỏ và khung sàn đều là thân, thùng hàng đã ẩn thì không bấm được', () => {
+  for (const [r, c] of Object.values(TI_LE)) {
+    const may = { mo: 1, nang: 0, ...GOC_MO };
+    assert.equal(bamVao(may, r / c, [0, 4, 0]), 'than'); assert.equal(bamVao(may, r / c, [0, .7, 0]), 'than');
+    // hai bên vỏ, tính theo chiều ngang của màn hình
+    for (const x of [-4.4, 4.4]) assert.equal(bamVao(may, r / c, [x * Math.cos(may.xoay), 4.2, -x * Math.sin(may.xoay)]), '');
+  }
+});
+test('vùng bấm bao trọn hình vẽ: mọi đỉnh của robot, bàn và thùng nhìn thấy được đều bấm trúng', () => {
+  const b = boPhan();
+  for (const [nang, mo] of [[0, 0], [1, 0], [0, 1]]) {
+    const t = tuThe(nang, mo), may = { nang, mo, xoay: .5, cao: .3 };
+    for (const ten of ['day', 'vo', 'mam', ...(mo ? [] : ['ke'])]) for (let i = 0; i < b[ten].v.length; i += 10) {
+      const [x, y, z] = b[ten].v.slice(i, i + 3), k = .97; // lùi nhẹ vào trong để bỏ qua mép bo tròn
+      assert.ok(bamVao(may, 1.6, [x * k, y + (ten === 'day' ? 0 : t[ten]), z * k]), `${ten} ${[x, y, z].map((v) => v.toFixed(2))}`);
+    }
+  }
+});
+test('vừa phóng to: nhìn thẳng mặt trước, hơi từ trên xuống', () => {
+  assert.equal(GOC_TRUOC.xoay, 0);
+  const { V } = mayQuay({ mo: 0, nang: 0, ...GOC_TRUOC }, 1.6), [a, b] = [-3, 3].map((x) => chieu(V, [x, 1.5, 2.5]));
+  assert.ok(Math.abs(a[0] + b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9);
+  assert.ok(chieu(V, [0, 3.4, -2.7])[1] > chieu(V, [0, 3.4, 2.7])[1], 'thấy mặt bàn');
+  // Số đo từ ảnh nhóm gửi: mặt bàn dẹt, sâu bằng 4,9% chiều rộng
+  const [t, sau] = [2.7, -2.7].map((z) => chieu(V, [4.3, 3.4, z])), det = (sau[1] - t[1]) / (2 * t[0] * 1.6);
+  assert.ok(Math.abs(det - .049) < .006, `mặt bàn sâu ${det}`);
 });

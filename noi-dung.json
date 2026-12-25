@@ -17,9 +17,7 @@
     ]
   },
   "matSan": {
-    "cau": "Robot nhỏ đang chạy trên trang này cũng tự tìm đường: nó coi mỗi khối chữ là một kệ hàng và tính lối đi giữa các kệ. Đây là minh họa trên trình duyệt, không phải phần mềm của robot thật.",
-    "nut": "Xem trang như robot thấy",
-    "nutTat": "Trở lại bình thường"
+    "cau": "Robot nhỏ đang chạy trên trang này cũng tự tìm đường: nó coi mỗi khối chữ là một kệ hàng và tính lối đi giữa các kệ. Đây là minh họa trên trình duyệt, không phải phần mềm của robot thật."
   },
   "robot": {
     "tieuDe": "Bên trong MD BOT V1",
