@@ -2,7 +2,6 @@
 import { H, laKe, SAC, taoKho, tenKe, TRAM, W } from './mo-phong.js';
 
 const MUC = '#0a1a33', XANH = '#0047b3', NET = '#d3dae6', TRANG = '#fff', NHAT = '#dbe6f7', MO = '#6b7a94';
-const CHAY_TRUOC = 45; // giây: để người xem gặp ngay một kho đang làm việc
 
 export function gan(khung) {
   const doc = matchMedia('(max-width: 699px)'), it = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +11,6 @@ export function gan(khung) {
   const don = khung.querySelector('.don-cho'), bang = [...khung.querySelectorAll('.bang-lenh li')];
   const k = taoKho({ so: 5 }), t = k.t;
   let S = 0, tro = 9 * W + 11, hienTro = false, chay = !it.matches, duong = true, thay = false, cho = 0, truoc = 0, luc = {}, nguon = 0;
-  for (let i = 0; i < CHAY_TRUOC; i++) k.buoc(1);
 
   const noi = (s) => { tin.textContent = s; };
   const ghi = (nut, b) => nut.setAttribute('aria-pressed', b);

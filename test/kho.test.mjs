@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { H, laKe, SAC, taoKho, tenKe, TRAM, W } from '../src/kho/mo-phong.js';
 
 const o = (x, y) => y * W + x;
@@ -133,4 +134,19 @@ test('hệ thống giao lần lượt từng robot, robot tới lượt sau đ�
   assert.equal(luc.filter((x) => x !== undefined).length, 5);
   for (let j = 1; j < 5; j++) assert.ok(luc[j] - (luc[j - 1] ?? 0) > .7, `robot ${j + 1}: ${luc}`);
   assert.ok(luc[4] < 5);
+});
+
+test('tải trang là kho ở đúng lúc đầu: chưa giao kệ nào, robot ở ô sạc, đơn mới', () => {
+  const a = taoKho({ hat: 11 }), b = taoKho({ hat: 12 });
+  assert.equal(a.t.xong, 0);
+  assert.ok(a.t.robot.every((r) => r.viec === 'sac' && r.o === SAC[r.i] && !r.tai));
+  assert.notDeepEqual(a.t.don, b.t.don);
+  const ma = readFileSync(new URL('../src/kho/kho.js', import.meta.url), 'utf8');
+  assert.equal(ma.match(/k\.buoc\(/g).length, 1, 'chỉ vòng vẽ mới được cho kho chạy, không chạy ngầm trước khi hiện');
+});
+
+test('lời báo của kho chỉ dành cho máy đọc màn hình, không hiện thành ghi chú', () => {
+  const kieu = readFileSync(new URL('../src/kieu.css', import.meta.url), 'utf8'), luat = [...kieu.matchAll(/(?:^|\})\.tin\{([^}]*)\}/gm)];
+  assert.equal(luat.length, 1);
+  assert.match(luat[0][1], /position:absolute.*width:1px.*clip-path:inset\(50%\)/);
 });
