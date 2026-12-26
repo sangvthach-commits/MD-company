@@ -80,6 +80,14 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
   const vanBan = await readFile(join(duAn, 'noi-dung.json'), 'utf8');
   const n = docNoiDung(vanBan);
   const thieu = timChoThieu(n);
+  // Bản tiếng Anh: có noi-dung.en.json thì làm thêm hai trang và nút chọn ngôn ngữ, không có thì trang chỉ có tiếng Việt.
+  const vanBanAnh = await readFile(join(duAn, 'noi-dung.en.json'), 'utf8').catch((loi) => { if (loi.code === 'ENOENT') return ''; throw loi; });
+  let e;
+  if (vanBanAnh) {
+    try { e = docNoiDung(vanBanAnh); } catch (loi) { loi.message = loi.message.replaceAll('noi-dung.json', 'noi-dung.en.json'); throw loi; }
+    thieu.push(...timChoThieu(e).map((x) => `${x} (bản tiếng Anh, noi-dung.en.json)`));
+    e.xemThem.muc = n.xemThem.muc; // bài báo, tài liệu chỉ cần khai một lần ở noi-dung.json
+  }
   if (dang && thieu.length) throw new Error(`Chưa đăng được vì noi-dung.json còn ${thieu.length} chỗ cần bổ sung:\n${thieu.map((x) => `  • ${x}`).join('\n')}`);
 
   // mỗi lần dựng một thư mục tạm riêng, để hai lần dựng cùng lúc không xóa file của nhau
@@ -97,7 +105,7 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
       anh[v.anh] = { ...a, webp: `tai/${a.webp}`, jpg: `tai/${a.jpg}` };
     }
     const xemThem = await chepXemThem(duAn, tam, n.xemThem.muc);
-    const chu = [...new Set(ASCII + CHU_VIET + CHU_VIET.toUpperCase() + '–—“”‘’…×°→' + vanBan)].join('');
+    const chu = [...new Set(ASCII + CHU_VIET + CHU_VIET.toUpperCase() + '–—“”‘’…×°→' + vanBan + vanBanAnh)].join('');
     const [chu400, tieuDe, tieuDeViet, robotDau, robotTrong, robotDauNho, robotTrongNho, bieuTuong, chiaSe] = await Promise.all([
       taoFont(tam, 400, 'Regular', chu),
       taoFontTieuDe(tam, 'tieu-de.woff2', 'latin', chu), taoFontTieuDe(tam, 'tieu-de-viet.woff2', 'vietnamese', chu),
@@ -130,8 +138,12 @@ export async function dung({ duAn = DU_AN, ra = join(duAn, 'dist'), dang = false
     const { code } = await transform(css, { loader: 'css', minify: true, target: 'es2022' });
 
     const trang = { css: code.trim(), xemThu: !dang, bam: { chu400, tieuDe, tieuDeViet, robotDau, robotTrong, robotDauNho, robotTrongNho, bieuTuong, chiaSe } };
-    await writeFile(join(tam, 'index.html'), taoTrang(n, { ...trang, js: `tai/${chinh}`, anh }));
-    await writeFile(join(tam, 'xem-them.html'), taoXemThem(n, { ...trang, js: `tai/${phu}`, ...xemThem }));
+    await writeFile(join(tam, 'index.html'), taoTrang(n, { ...trang, js: `tai/${chinh}`, anh, haiThu: !!e }));
+    await writeFile(join(tam, 'xem-them.html'), taoXemThem(n, { ...trang, js: `tai/${phu}`, ...xemThem, haiThu: !!e }));
+    if (e) {
+      await writeFile(join(tam, 'en.html'), taoTrang(e, { ...trang, js: `tai/${chinh}`, anh, ngu: 'en', haiThu: true }));
+      await writeFile(join(tam, 'more.html'), taoXemThem(e, { ...trang, js: `tai/${phu}`, ...xemThem, ngu: 'en', haiThu: true }));
+    }
     const kq = await kiemTraDist(tam, { dang });
     if (dang && kq.loi.length) throw new Error(`Chưa đăng được:\n${kq.loi.map((x) => `  • ${x}`).join('\n')}`);
     await rm(ra, { recursive: true, force: true, maxRetries: 5 });

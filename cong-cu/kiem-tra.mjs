@@ -27,7 +27,7 @@ export async function kiemTraDist(thuMuc, { dang }) {
       for (const url of k === 'srcset' ? gt.split(',').map((x) => x.trim().split(/\s+/)[0]) : [gt]) {
         if (!url || /^(mailto:|data:)/.test(url)) continue;
         if (/^(https?:)?\/\//.test(url)) {
-          const canonical = the === 'link' && /rel="canonical"/.test(tt);
+          const canonical = the === 'link' && /rel="(canonical|alternate)"/.test(tt);
           if (the !== 'a' && the !== 'meta' && !canonical) loi.push(`Trang đang tải thứ từ nơi khác: ${url}`);
           continue;
         }

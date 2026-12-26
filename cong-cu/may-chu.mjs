@@ -51,7 +51,7 @@ export async function chay({ duAn = DU_AN, cong = 4173, im = false } = {}) {
   }
 
   let hen;
-  const canh = [[duAn, (t) => t === 'noi-dung.json'], [join(duAn, 'anh'), () => true], [join(duAn, 'xem-them'), () => true], [join(duAn, 'src'), () => true]].flatMap(([d, loc]) => {
+  const canh = [[duAn, (t) => t === 'noi-dung.json' || t === 'noi-dung.en.json'], [join(duAn, 'anh'), () => true], [join(duAn, 'xem-them'), () => true], [join(duAn, 'src'), () => true]].flatMap(([d, loc]) => {
     try { return [watch(d, { recursive: d !== duAn }, (_, t) => { if (t && loc(t)) { clearTimeout(hen); hen = setTimeout(dungLai, 150); } })]; } catch { return []; }
   });
   return {

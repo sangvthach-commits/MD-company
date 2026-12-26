@@ -4,9 +4,11 @@ import { DAU, doNet, GAN, gioiHan, gocGan, GOC_MO, laBam, mayQuay, GOC_TRUOC, mu
 import { chieu } from './ma-tran.js';
 import { taoToanMan } from './toan-man.js';
 import { taoTuQuay } from './tu-quay.js';
+import { noiTheo } from '../noi-theo.js';
 
-const NHAN = ['Nhấn Enter để phóng to toàn màn hình.', 'Nhấn Enter để mở hoặc đóng vỏ, phím cách để nâng hoặc hạ thùng hàng. Nhấn Esc để đóng.']
-  .map((viec) => `Mô hình 3D robot MD BOT V1. ${viec} Dùng phím mũi tên để xoay.`);
+const NHAN = [noiTheo('Nhấn Enter để phóng to toàn màn hình.', 'Press Enter for full screen.'),
+  noiTheo('Nhấn Enter để mở hoặc đóng vỏ, phím cách để nâng hoặc hạ thùng hàng. Nhấn Esc để đóng.', 'Press Enter to open or close the shell, Space to lift or lower the box, Esc to close.')]
+  .map((viec) => `${noiTheo('Mô hình 3D robot MD BOT V1.', '3D model of the MD BOT V1 robot.')} ${viec} ${noiTheo('Dùng phím mũi tên để xoay.', 'Use the arrow keys to turn it.')}`);
 
 const taoTranh = () => {
   const t = document.createElement('canvas');

@@ -22,12 +22,26 @@ section{padding:clamp(4.5rem,8.5vw,8rem) 0}
 
 /* Đầu trang */
 .dau{position:fixed;z-index:10;inset:0 0 auto;background:var(--xanh);color:#fff;transition:background .25s,color .25s}
-.dau .khuon{display:flex;justify-content:space-between;align-items:center;min-height:4rem}
+.dau .khuon{display:flex;align-items:center;min-height:4rem}
 .hieu{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:1rem}
 .hieu img,footer img{filter:brightness(0) invert(1)}
+nav,.mo-menu{margin-left:auto}
 nav{display:flex;gap:clamp(1rem,2.2vw,2.2rem);font-size:.95rem}
 nav a{text-decoration:none;padding:.6rem 0}
 nav a:hover{text-decoration:underline}
+.ngon-ngu{position:relative;margin-left:clamp(1rem,2.6vw,2.6rem);font-size:.95rem}
+.ngon-ngu summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;list-style:none;cursor:pointer;white-space:nowrap}
+.ngon-ngu summary::-webkit-details-marker{display:none}
+.ngon-ngu svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ngon-ngu .mui-ten{stroke-width:2.2;transition:rotate .2s}
+.ngon-ngu[open] .mui-ten{rotate:180deg}
+.ngon-ngu ul{position:absolute;right:0;top:calc(100% + .35rem);min-width:11.5rem;margin:0;padding:.4rem 0;list-style:none;background:#fff;color:var(--muc);border:1px solid var(--net)}
+.ngon-ngu li{margin:0;padding:0}
+.ngon-ngu a{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;padding:0 1.1rem;font-size:1rem;text-decoration:none}
+.ngon-ngu a:hover{background:var(--suong)}
+.ngon-ngu a:focus-visible{outline-color:var(--xanh);outline-offset:-3px}
+.ngon-ngu a[aria-current]{font-weight:600;color:var(--xanh)}
+.ngon-ngu a[aria-current]::after{content:"";width:.35rem;height:.7rem;border:solid;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.1rem}
 .da-cuon .dau{background:#fff;color:var(--muc)}
 .da-cuon .hieu img{filter:none}
 .mo-menu{font:inherit;color:inherit;background:none;border:0;padding:.7rem 0 .7rem 1rem;min-height:2.75rem;cursor:pointer}
@@ -205,6 +219,8 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 .xe{width:2.9rem;margin:-1.16rem 0 0 -1.45rem}
 
 @media(min-width:700px){.mo-menu{display:none}}
+@media(max-width:999px){.ngon-ngu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:700px) and (max-width:899px){.dau .khuon{padding-inline:1.25rem}.dau nav{gap:.9rem;font-size:.9rem;white-space:nowrap}}
 @media(min-width:700px){:root{--le:clamp(3.9rem,4.6vw,5rem)}}
 @media(max-width:999px){
 .phan-robot .khuon{grid-template-columns:minmax(0,1fr)}

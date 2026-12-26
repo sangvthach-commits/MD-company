@@ -1,5 +1,6 @@
 // Luật của kho nhiều robot, không dính gì tới màn hình nên thử được bằng máy.
 // Mỗi nhịp mọi robot cùng chọn ô kế tiếp theo cách PIBT: robot đợi lâu nhất chọn trước, robot chắn đường phải tránh ra.
+import { noiTheo } from '../noi-theo.js';
 export const W = 22, H = 10, TOI_DA = 8;
 const NHIP = .42, NHAN = 4, CACH = 2, DON = 4, /* số nhịp nhận lệnh, số nhịp giữa hai lần giao, số đơn luôn nằm chờ */ HUONG = [[1, 0], [0, 1], [-1, 0], [0, -1]]; // giây cho một ô; phải, xuống, trái, lên
 export const laKe = (o) => { const x = o % W, y = (o / W) | 0; return y % 3 > 0 && x > 1 && x < 16 && x % 5 !== 1; };
@@ -152,12 +153,14 @@ export function taoKho({ so = 5, hat = Date.now() } = {}) {
     dangGoi: () => t.don.slice(0, goi),
     daGui: (r) => (r.viec === 'nhan' ? (NHAN - r.nghi + t.p) / NHAN : 1), // lệnh đã bay được mấy phần đường
     lenh(r) {
-      const ke = r.ma >= 0 && tenKe(r.ma), tram = `trạm ${r.tram + 1}`;
-      if (r.viec === 'cho' || (r.viec === 'sac' && r.i < t.so && r.pin >= r.can)) return ['Chưa có lệnh', 'Đang chờ hệ thống giao lệnh'];
-      if (r.viec === 'sac' || r.viec === 'veSac') return ['Chưa có lệnh', r.viec === 'sac' ? 'Đang ở ô sạc' : 'Đang về ô sạc'];
-      return [`Lấy kệ ${ke}, giao trạm ${r.giao + 1}`, {
-        nhan: 'Đang nhận lệnh từ hệ thống', toiKe: `Đang tới kệ ${ke}`, nang: `Đã tới ${ke}, đang nâng kệ`, toiTram: `Đang chở ${ke} tới ${tram}`,
-        lay: `Đang lấy hàng ở ${tram}`, tra: `Đang trả kệ về ${ke}`, ha: `Hạ kệ xuống ${ke}, báo đã xong`,
+      const ke = r.ma >= 0 && tenKe(r.ma), tram = `${noiTheo('trạm', 'station')} ${r.tram + 1}`, chua = noiTheo('Chưa có lệnh', 'No task yet');
+      if (r.viec === 'cho' || (r.viec === 'sac' && r.i < t.so && r.pin >= r.can)) return [chua, noiTheo('Đang chờ hệ thống giao lệnh', 'Waiting for a task')];
+      if (r.viec === 'sac' || r.viec === 'veSac') return [chua, r.viec === 'sac' ? noiTheo('Đang ở ô sạc', 'At its charging dock') : noiTheo('Đang về ô sạc', 'Going back to charge')];
+      return [noiTheo(`Lấy kệ ${ke}, giao trạm ${r.giao + 1}`, `Shelf ${ke} to station ${r.giao + 1}`), {
+        nhan: noiTheo('Đang nhận lệnh từ hệ thống', 'Receiving its task'), toiKe: noiTheo(`Đang tới kệ ${ke}`, `Going to shelf ${ke}`),
+        nang: noiTheo(`Đã tới ${ke}, đang nâng kệ`, `At ${ke}, lifting the shelf`), toiTram: noiTheo(`Đang chở ${ke} tới ${tram}`, `Taking ${ke} to ${tram}`),
+        lay: noiTheo(`Đang lấy hàng ở ${tram}`, `Goods being picked at ${tram}`), tra: noiTheo(`Đang trả kệ về ${ke}`, `Returning the shelf to ${ke}`),
+        ha: noiTheo(`Hạ kệ xuống ${ke}, báo đã xong`, `Shelf down at ${ke}, task done`),
       }[r.viec]];
     },
     datVatCan(o) {

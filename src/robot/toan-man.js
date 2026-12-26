@@ -1,5 +1,6 @@
 // Phóng robot ra kín màn hình. <dialog> lo khoá nền và phím Esc, View Transitions lo chuyển cảnh;
 // trình duyệt không có View Transitions thì đổi cảnh ngay.
+import { noiTheo } from '../noi-theo.js';
 export function taoToanMan(khung, { veXong, khiMo, khiDong }) {
   const goc = document.documentElement, hop = document.createElement('dialog');
   const nut = document.createElement('button');
@@ -7,7 +8,7 @@ export function taoToanMan(khung, { veXong, khiMo, khiDong }) {
   hop.className = 'hop xanh';
   hop.setAttribute('aria-label', 'Robot MD BOT V1');
   nut.className = 'dong'; nut.type = 'button';
-  nut.setAttribute('aria-label', 'Đóng');
+  nut.setAttribute('aria-label', noiTheo('Đóng', 'Close'));
   hop.append(nut);
   khung.closest('section').append(hop);
 

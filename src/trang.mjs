@@ -2,8 +2,8 @@
 import { createHash } from 'node:crypto';
 import { docNgay, thoat as t } from '../cong-cu/noi-dung.mjs';
 import { hinhChucNang, hinhRobot } from './net-ve.mjs';
+import { CHU, nutNgonNgu } from './ngon-ngu.mjs';
 
-const MENU = [['robot', 'Robot'], ['kho', 'Kho mini'], ['lo-trinh', 'Lộ trình'], ['nhom', 'Nhóm'], ['lien-he', 'Liên hệ']];
 // data-ke: khối nội dung mà robot nhỏ phải đi vòng qua. data-qua: chỗ robot nhỏ phải ghé tới.
 const QUA = '<i class="qua" data-qua aria-hidden="true"></i>';
 
@@ -16,27 +16,27 @@ const XE = '<svg class="robot-nho" viewBox="-20 -16 40 32" width="40" height="32
 
 const coAnh = (nho, to) => `srcset="${nho} 640w, ${to} 1000w" sizes="(max-width: 699px) 100vw, 60vw"`;
 
-// Phần đầu và phần cuối dùng chung cho mọi trang. duong: tên file của trang phụ, để trống là trang chính.
-function dauTrang(n, { css, js, bam, tieuDe = n.trang.tieuDe, moTa = n.trang.moTa, duong = '' }) {
-  const phu = !!duong;
+// Phần đầu và phần cuối dùng chung cho mọi trang. phu: đang làm trang "Xem thêm". haiThu: có bản tiếng Anh nên hiện nút chọn ngôn ngữ.
+function dauTrang(n, { css, js, bam, tieuDe = n.trang.tieuDe, moTa = n.trang.moTa, phu = false, ngu = 'vi', haiThu = false }) {
+  const c = CHU[ngu], tenFile = (x) => (phu ? x.xemThem : x.ma === 'vi' ? '' : x.trang), duong = tenFile(c), nha = c.ma === 'vi' ? './' : c.trang;
   const goc = n.trang.diaChi.replace(/\/*$/, '/');
   const chiaSe = n.trang.diaChi
-    ? `<link rel="canonical" href="${t(goc + duong)}"><meta property="og:url" content="${t(goc + duong)}"><meta property="og:image" content="${t(goc + bam.chiaSe)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
+    ? `<link rel="canonical" href="${t(goc + duong)}">${haiThu ? Object.values(CHU).map((x) => `<link rel="alternate" hreflang="${x.ma}" href="${t(goc + tenFile(x))}">`).join('') : ''}<meta property="og:url" content="${t(goc + duong)}"><meta property="og:image" content="${t(goc + bam.chiaSe)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '';
 
   return `<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${c.ma}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-${DAU_VET}'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>${t(tieuDe)}</title><meta name="description" content="${t(moTa)}">
-<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="${t(tieuDe)}"><meta property="og:description" content="${t(moTa)}">${chiaSe}
+<meta property="og:type" content="website"><meta property="og:locale" content="${c.vung}"><meta property="og:title" content="${t(tieuDe)}"><meta property="og:description" content="${t(moTa)}">${chiaSe}
 <meta name="theme-color" content="#0047b3"><link rel="icon" type="image/svg+xml" href="${bam.bieuTuong}">
 ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('')}
 <style>${css}</style><script>${MA_DAU}</script><script type="module" src="${js}"></script></head>
 <body${phu ? ' class="trang-phu"' : ''}>
-<a class="bo-qua" href="#noi-dung">Tới nội dung chính</a>
+<a class="bo-qua" href="#noi-dung">${c.toiNoiDung}</a>
 <header class="dau"><div class="khuon">
-<a class="hieu" href="${phu ? './' : '#trang-chu'}"><img src="${bam.bieuTuong}" width="46" height="20" alt="">MD AUTOBOT</a>
-<button class="mo-menu" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
-<nav id="menu" aria-label="Các phần của trang">${MENU.map(([i, c]) => `<a href="${phu ? './' : ''}#${i}">${c}</a>`).join('')}<a href="xem-them.html"${phu ? ' aria-current="page"' : ''}>Xem thêm</a></nav>
+<a class="hieu" href="${phu ? nha : '#trang-chu'}"><img src="${bam.bieuTuong}" width="46" height="20" alt="">MD AUTOBOT</a>
+<button class="mo-menu" type="button" aria-expanded="false" aria-controls="menu" hidden>${c.moMenu}</button>
+<nav id="menu" aria-label="${c.cacPhan}">${Object.entries(c.menu).map(([i, ten]) => `<a href="${phu ? nha : ''}#${i}">${ten}</a>`).join('')}<a href="${c.xemThem}"${phu ? ' aria-current="page"' : ''}>${c.muc}</a></nav>${haiThu ? nutNgonNgu(c, phu) : ''}
 </div></header>
 <main id="noi-dung" tabindex="-1">`;
 }
@@ -44,7 +44,8 @@ ${[bam.tieuDe, bam.tieuDeViet, bam.chu400].map((f) => `<link rel="preload" href=
 const cuoiTrang = (n, bam) => `<footer class="xanh"><div class="khuon"><img src="${bam.bieuTuong}" width="69" height="30" alt="MD AUTOBOT" loading="lazy"><p>${n.lienHe.donVi.map(t).join('<br>')}</p></div></footer>
 </body></html>`;
 
-export function taoTrang(n, { css, js, anh, xemThu, bam }) {
+export function taoTrang(n, { css, js, anh, xemThu, bam, ngu = 'vi', haiThu }) {
+  const c = CHU[ngu];
   const thieu = xemThu ? '<mark class="thieu">cần bổ sung</mark>' : '';
   const nguoi = (v) => {
     const a = v.anh && anh[v.anh];
@@ -55,9 +56,9 @@ export function taoTrang(n, { css, js, anh, xemThu, bam }) {
     return `<li data-ke>${hinh}<h3>${t(v.ten)}</h3>${vai && `<p>${vai}</p>`}</li>`;
   };
 
-  return `${dauTrang(n, { css, js, bam })}
+  return `${dauTrang(n, { css, js, bam, ngu, haiThu })}
 <section class="mo-dau xanh" id="trang-chu"><div class="khuon">
-<div class="robot3d" id="robot-khung" data-san="nang" data-quay><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="Robot MD BOT V1 nhìn chếch từ phía trước, đang nâng một thùng hàng" fetchpriority="high"></div>
+<div class="robot3d" id="robot-khung" data-san="nang" data-quay><img src="${bam.robotDau}" ${coAnh(bam.robotDauNho, bam.robotDau)} width="1000" height="800" alt="${c.anhDau}" fetchpriority="high"></div>
 <div class="loi">${QUA}<h1 data-ke>${t(n.moDau.tieuDe)}</h1><div class="phu"><p class="dan" data-ke>${t(n.moDau.loiDan)}</p><p class="trang-thai" data-ke>${t(n.moDau.trangThai)}</p></div></div>
 </div></section>
 
@@ -65,7 +66,7 @@ export function taoTrang(n, { css, js, anh, xemThu, bam }) {
 <div class="lon" data-ke>${n.viSao.doan.map((d) => `<p>${t(d)}</p>`).join('')}</div></div></section>
 
 <section class="phan-robot" id="robot"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.robot.tieuDe)}</h2></div>
-<div class="robot3d" id="robot-trong" data-san="" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="Robot MD BOT V1 đứng dưới gầm một chiếc kệ có thùng hàng" loading="lazy"></div>${QUA}
+<div class="robot3d" id="robot-trong" data-san="" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="${c.anhTrong}" loading="lazy"></div>${QUA}
 <div class="bang" data-ke="hop"><ul>${n.robot.linhKien.map((l) => `<li><button type="button" data-ma="${t(l.ma)}" data-chi="${t(l.ma)}"><span class="ten">${t(l.ten)}</span><span>${t(l.congDung)}</span></button></li>`).join('')}</ul>
 <p class="ghi-chu">${t(n.robot.ghiChu)}</p></div></div></section>
 
@@ -74,14 +75,14 @@ ${QUA}<ul class="viec">${n.chucNang.muc.map((m) => `<li data-ke="hop">${hinhChuc
 
 <section class="phan-kho" id="kho"><div class="khuon">
 <div id="kho-khung" data-ke="hop"><div class="kho-dau"><div class="dau-muc" data-ke><h2>${t(n.kho.tieuDe)}</h2></div>
-<p class="so-lieu"><span><b>0</b> robot đang chạy</span><span><b>0</b> đang chở kệ</span><span><b>0</b> kệ đã giao</span></p></div>
-<div class="kho-san"><div class="dieu-khien"><span id="so-robot">Số robot</span><div class="nhom-nut" role="group" aria-labelledby="so-robot">${[2, 5, 8].map((n) => `<button class="nut" data-so="${n}" aria-pressed="${n === 5}" disabled>${n}</button>`).join('')}</div>
-<button class="nut" data-chay disabled>Tạm dừng</button><button class="nut" data-duong aria-pressed="true" disabled>Đường đi</button><button class="nut" data-lai disabled>Làm lại</button></div>
-<p class="he-thong"><b>Hệ thống</b> <span>Đơn chờ giao</span> <span class="don-cho"></span></p>
-<canvas class="san-kho" tabindex="0" role="application" aria-label="Sơ đồ kho nhiều robot. Dùng phím mũi tên để chọn ô, Enter để gọi kệ hoặc đặt, bỏ vật cản."></canvas>
+<p class="so-lieu">${c.soLieu.map((s) => `<span><b>0</b> ${s}</span>`).join('')}</p></div>
+<div class="kho-san"><div class="dieu-khien"><span id="so-robot">${c.soRobot}</span><div class="nhom-nut" role="group" aria-labelledby="so-robot">${[2, 5, 8].map((n) => `<button class="nut" data-so="${n}" aria-pressed="${n === 5}" disabled>${n}</button>`).join('')}</div>
+<button class="nut" data-chay disabled>${c.tamDung}</button><button class="nut" data-duong aria-pressed="true" disabled>${c.duongDi}</button><button class="nut" data-lai disabled>${c.lamLai}</button></div>
+<p class="he-thong"><b>${c.heThong}</b> <span>${c.donCho}</span> <span class="don-cho"></span></p>
+<canvas class="san-kho" tabindex="0" role="application" aria-label="${c.sanKho}"></canvas>
 <p class="tin" role="status"></p></div>
-<ol class="bang-lenh" aria-label="Lệnh của từng robot">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<li><b>${i}</b><span>Chưa có lệnh</span><span>Đang ở ô sạc</span></li>`).join('')}</ol>
-<noscript><p>Hãy bật JavaScript trong trình duyệt để chơi thử phần này.</p></noscript></div>
+<ol class="bang-lenh" aria-label="${c.lenhTungRobot}">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<li><b>${i}</b><span>${c.chuaCoLenh}</span><span>${c.oSac}</span></li>`).join('')}</ol>
+<noscript><p>${c.batJs}</p></noscript></div>
 ${QUA}</div></section>
 
 <section class="phan-lo-trinh" id="lo-trinh"><div class="khuon"><h2 data-ke>${t(n.loTrinh.tieuDe)}</h2>
@@ -92,17 +93,18 @@ ${QUA}</div></section>
 <ul class="nguoi">${n.nhom.thanhVien.map(nguoi).join('')}${nguoi(n.nhom.huongDan)}</ul></div></section>
 
 <section class="lien-he xanh" id="lien-he"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.lienHe.tieuDe)}</h2><p>${t(n.lienHe.loiDan)}</p>
-${n.lienHe.email ? `<p><a class="thu" href="mailto:${t(n.lienHe.email)}">${t(n.lienHe.email)}</a></p>` : n.lienHe.email === '' && thieu ? `<p>Email của nhóm: ${thieu}</p>` : ''}</div>
+${n.lienHe.email ? `<p><a class="thu" href="mailto:${t(n.lienHe.email)}">${t(n.lienHe.email)}</a></p>` : n.lienHe.email === '' && thieu ? `<p>${c.email} ${thieu}</p>` : ''}</div>
 <div class="ben">${QUA}</div></div></section>
 </main>
 ${cuoiTrang(n, bam)}`;
 }
 
-const dungLuong = (b) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+const dungLuong = (b, phay) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1).replace('.', phay)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const hai = (x) => String(x).padStart(2, '0');
 
 // Trang riêng "Xem thêm về dự án": một mục mới nhất, một tuyến tài liệu, một danh sách bài báo.
-export function taoXemThem(n, { css, js, bam, tep, anh = {} }) {
+export function taoXemThem(n, { css, js, bam, tep, anh = {}, ngu = 'vi', haiThu }) {
+  const c = CHU[ngu];
   const x = n.xemThem;
   const muc = x.muc.map((v) => {
     const d = v.ngay ? docNgay(v.ngay) : null;
@@ -111,7 +113,7 @@ export function taoXemThem(n, { css, js, bam, tep, anh = {} }) {
   const [dau, ...sau] = muc;
 
   const noi = (v) => `<a href="${t(v.tep ? `tep/${encodeURIComponent(v.tep)}` : v.link)}" target="_blank" rel="noopener">${t(v.ten)}</a>`;
-  const nguon = (v) => `<p class="nguon">${v.tep ? `${v.tep.split('.').at(-1).toUpperCase()}, ${dungLuong(tep[v.tep])}` : `<span>${t(new URL(v.link).hostname.replace(/^www\./, ''))}</span>`}</p>`;
+  const nguon = (v) => `<p class="nguon">${v.tep ? `${v.tep.split('.').at(-1).toUpperCase()}, ${dungLuong(tep[v.tep], c.thapPhan)}` : `<span>${t(new URL(v.link).hostname.replace(/^www\./, ''))}</span>`}</p>`;
   const moTa = (v) => (v.moTa ? `<p>${t(v.moTa)}</p>` : '');
   const ngay = ({ d }, day) => {
     if (!d) return '';
@@ -123,18 +125,18 @@ export function taoXemThem(n, { css, js, bam, tep, anh = {} }) {
     const a = v.anh && anh[v.anh];
     return a ? `<picture><source type="image/webp" srcset="${t(a.webp)}"><img src="${t(a.jpg)}" width="960" height="600" alt=""${ngayLapTuc ? '' : ' loading="lazy"'} decoding="async"></picture>` : '';
   };
-  const trong = (loai) => `<p class="trong">Chưa có ${loai} nào${dau?.loai === loai ? ' khác' : ''}</p>`;
+  const trong = (loai) => `<p class="trong">${(dau?.loai === loai ? c.chuaCoKhac : c.chuaCo)[loai]}</p>`;
   const taiLieu = sau.filter((v) => v.loai === 'tài liệu'), baiBao = sau.filter((v) => v.loai === 'bài báo');
 
-  return `${dauTrang(n, { css, js, bam, tieuDe: `${x.tieuDe} | MD AUTOBOT`, moTa: x.loiDan, duong: 'xem-them.html' })}
+  return `${dauTrang(n, { css, js, bam, tieuDe: `${x.tieuDe} | MD AUTOBOT`, moTa: x.loiDan, phu: true, ngu, haiThu })}
 <div class="dai xanh"><div class="khuon"><h1>${t(x.tieuDe)}</h1><p>${t(x.loiDan)}</p></div></div>
 <div class="khuon ba-cot">
-<section id="moi-nhat"><h2>Mới nhất</h2>
+<section id="moi-nhat"><h2>${c.moiNhat}</h2>
 <div class="tin-dau hang"><div class="khung-hinh">${(dau && hinh(dau, true)) || hinhRobot('ve-tin')}</div>
-${dau ? `<h3>${noi(dau)}</h3>${moTa(dau)}<div class="dong-nguon">${ngay(dau, true)}${nguon(dau)}</div>` : '<p class="trong">Nhóm sẽ đăng bài báo và tài liệu đầu tiên ở đây.</p>'}</div></section>
-<section id="tai-lieu"><h2>Tài liệu</h2>
+${dau ? `<h3>${noi(dau)}</h3>${moTa(dau)}<div class="dong-nguon">${ngay(dau, true)}${nguon(dau)}</div>` : `<p class="trong">${c.sapCo}</p>`}</div></section>
+<section id="tai-lieu"><h2>${c.taiLieu}</h2>
 ${taiLieu.length ? `<ol class="tuyen">${taiLieu.map((v, i) => `<li class="hang">${i ? '' : XE}${ngay(v)}<h3>${noi(v)}</h3>${moTa(v)}${nguon(v)}</li>`).join('')}</ol>` : `<div class="tuyen">${XE}${trong('tài liệu')}</div>`}</section>
-<section id="bai-bao"><h2>Bài báo</h2>
+<section id="bai-bao"><h2>${c.baiBao}</h2>
 ${baiBao.length ? `<ul class="bao">${baiBao.map((v) => `<li class="hang${v.anh ? ' co-anh' : ''}">${hinh(v)}<div>${ngay(v)}<h3>${noi(v)}</h3>${nguon(v)}</div></li>`).join('')}</ul>` : trong('bài báo')}</section>
 </div>
 </main>

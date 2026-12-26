@@ -1,5 +1,6 @@
 // Vẽ kho nhiều robot bằng Canvas 2D và nối với nút bấm, chuột, cảm ứng, bàn phím. Luật vận hành nằm ở mo-phong.js.
 import { H, laKe, SAC, taoKho, tenKe, TRAM, W } from './mo-phong.js';
+import { noiTheo } from '../noi-theo.js';
 
 const MUC = '#0a1a33', XANH = '#0047b3', NET = '#d3dae6', TRANG = '#fff', NHAT = '#dbe6f7', MO = '#6b7a94';
 
@@ -44,7 +45,7 @@ export function gan(khung) {
     c.beginPath(); for (const s of TRAM) vuong(...tam(s[0]), S * .46, S * .1); c.fillStyle = NHAT; c.fill();
     const co = Math.max(11, S * .32);
     for (let o = 0; o < W * H; o++) if (laKe(o) && !t.coKe[o]) chu(tenKe(o), o, MO, co);
-    chu('Sạc', 0, MUC, co);
+    chu(noiTheo('Sạc', 'Dock'), 0, MUC, co);
     c.beginPath(); for (const s of TRAM) vuong(...tam(s[0] + 1), S * .4, S * .1); c.fillStyle = MUC; c.fill();
     TRAM.forEach((s, i) => chu(i + 1, s[0] + 1, TRANG, co));
 
@@ -96,7 +97,7 @@ export function gan(khung) {
   const soLieu = () => {
     const lam = t.robot.filter((r) => r.viec !== 'sac');
     soChay.textContent = lam.length; soCho.textContent = lam.filter((r) => r.tai).length; soXong.textContent = t.xong;
-    if (t.ket && !luc.ket) noi('Có robot hết đường đi. Hãy bỏ bớt vật cản.');
+    if (t.ket && !luc.ket) noi(noiTheo('Có robot hết đường đi. Hãy bỏ bớt vật cản.', 'A robot has no way through. Remove an obstacle.'));
     don.replaceChildren(...t.don.map((o) => Object.assign(document.createElement('span'), { textContent: tenKe(o) })));
     bang.forEach((d, i) => { const [a, b] = k.lenh(t.robot[i]); d.children[1].textContent = a; d.children[2].textContent = b; d.classList.toggle('nghi', t.robot[i].viec === 'sac'); });
     luc = { gio: performance.now(), ket: t.ket };
@@ -109,18 +110,18 @@ export function gan(khung) {
     tiep();
   };
   const tiep = () => { if (chay && thay) cho ||= requestAnimationFrame(nhip); else { cancelAnimationFrame(cho); cho = truoc = 0; } };
-  const datChay = (b) => { chay = b; nutChay.textContent = b ? 'Tạm dừng' : 'Chạy'; tiep(); };
+  const datChay = (b) => { chay = b; nutChay.textContent = b ? noiTheo('Tạm dừng', 'Pause') : noiTheo('Chạy', 'Run'); tiep(); };
   const capNhat = () => { soLieu(); ve(); };
 
   const ai = (o) => t.robot.find((r) => r.o === o), noiLenh = (r) => `Robot ${r.i + 1}. ${k.lenh(r).join('. ')}.`;
   const cham = (o) => {
-    if (laKe(o)) noi(k.goiKe(o) ? `Đã gọi kệ ${tenKe(o)}. Hệ thống sẽ giao cho robot rảnh kế tiếp.` : `Kệ ${tenKe(o)} đã có trong lệnh rồi.`);
+    if (laKe(o)) noi(k.goiKe(o) ? noiTheo(`Đã gọi kệ ${tenKe(o)}. Hệ thống sẽ giao cho robot rảnh kế tiếp.`, `Shelf ${tenKe(o)} called. The system will give it to the next free robot.`) : noiTheo(`Kệ ${tenKe(o)} đã có trong lệnh rồi.`, `Shelf ${tenKe(o)} is already in a task.`));
     else if (ai(o)) noi(noiLenh(ai(o)));
-    else noi({ dat: 'Đã đặt vật cản. Các robot tính lại đường.', bo: 'Đã bỏ vật cản.', 'tu-choi': 'Không đặt được ở đây. Hãy chọn một ô trống khác.' }[k.datVatCan(o)]);
+    else noi({ dat: noiTheo('Đã đặt vật cản. Các robot tính lại đường.', 'Obstacle added. The robots are finding new paths.'), bo: noiTheo('Đã bỏ vật cản.', 'Obstacle removed.'), 'tu-choi': noiTheo('Không đặt được ở đây. Hãy chọn một ô trống khác.', 'Nothing can go here. Choose another empty cell.') }[k.datVatCan(o)]);
     capNhat();
   };
-  const tenO = (o) => (laKe(o) ? (t.coKe[o] ? `kệ ${tenKe(o)}` : `chỗ trống của kệ ${tenKe(o)}`) : ai(o) ? noiLenh(ai(o)).slice(0, -1) : t.chan[o] ? 'vật cản'
-    : SAC.includes(o) ? 'ô sạc' : TRAM.some((s) => s[0] === o) ? 'trạm lấy hàng' : 'lối đi');
+  const tenO = (o) => (laKe(o) ? (t.coKe[o] ? noiTheo(`kệ ${tenKe(o)}`, `shelf ${tenKe(o)}`) : noiTheo(`chỗ trống của kệ ${tenKe(o)}`, `empty place of shelf ${tenKe(o)}`)) : ai(o) ? noiLenh(ai(o)).slice(0, -1) : t.chan[o] ? noiTheo('vật cản', 'obstacle')
+    : SAC.includes(o) ? noiTheo('ô sạc', 'charging dock') : TRAM.some((s) => s[0] === o) ? noiTheo('trạm lấy hàng', 'picking station') : noiTheo('lối đi', 'aisle'));
 
   const co = () => {
     const rong = cv.clientWidth, [a, b] = doc.matches ? [H, W + LE] : [W, H], ti = Math.min(2, devicePixelRatio || 1);
@@ -132,12 +133,12 @@ export function gan(khung) {
 
   nutSo.forEach((n) => { n.onclick = () => {
     k.datSo(+n.dataset.so); nutSo.forEach((m) => ghi(m, m === n));
-    noi(`Kho chạy ${n.dataset.so} robot. Robot thừa làm xong việc rồi về ô sạc.`); capNhat();
+    noi(noiTheo(`Kho chạy ${n.dataset.so} robot. Robot thừa làm xong việc rồi về ô sạc.`, `Running ${n.dataset.so} robots. Extra robots finish their task, then go back to charge.`)); capNhat();
   }; });
   nutChay.onclick = () => datChay(!chay);
   nutDuong.onclick = () => { duong = !duong; ghi(nutDuong, duong); ve(); };
   khung.querySelector('[data-lai]').onclick = () => {
-    k.lamLai(); noi(it.matches ? 'Kho đã về lúc đầu. Bấm Chạy để robot nhận lệnh.' : 'Kho bắt đầu lại: hệ thống giao lệnh cho từng robot.');
+    k.lamLai(); noi(it.matches ? noiTheo('Kho đã về lúc đầu. Bấm Chạy để robot nhận lệnh.', 'The warehouse is back at the start. Press Run to give the robots their tasks.') : noiTheo('Kho bắt đầu lại: hệ thống giao lệnh cho từng robot.', 'Starting again: the system is giving each robot a task.'));
     capNhat(); if (!it.matches) datChay(true);
   };
   cv.onclick = (e) => {
@@ -151,7 +152,7 @@ export function gan(khung) {
       const x = Math.max(0, Math.min(W - 1, tro % W + d[0])), y = Math.max(0, Math.min(H - 1, (tro / W | 0) + d[1]));
       tro = y * W + x; hienTro = true; ve();
       const [cot, hang] = doc.matches ? [y, x] : [x, y];
-      noi(`Hàng ${hang + 1}, cột ${cot + 1}: ${tenO(tro)}.`);
+      noi(`${noiTheo('Hàng', 'Row')} ${hang + 1}, ${noiTheo('cột', 'column')} ${cot + 1}: ${tenO(tro)}.`);
     } else if (e.key === 'Enter' || e.key === ' ') cham(tro);
     else return;
     e.preventDefault();

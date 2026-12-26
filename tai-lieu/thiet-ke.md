@@ -170,6 +170,10 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 
 Trang riêng `xem-them.html`: mục mới nhất ở ô lớn, tài liệu xếp thành một tuyến chạy của robot (mỗi mục một điểm dừng), bài báo ở cột bên. Nội dung lấy từ `xemThem` trong `noi-dung.json`, để trống được.
 
+## Hai thứ tiếng
+
+Mỗi thứ tiếng có trang riêng (`index.html`, `xem-them.html` và `en.html`, `more.html`) dựng sẵn từ `noi-dung.json` và `noi-dung.en.json`, nên đổi ngôn ngữ không cần tải thêm gì và máy tìm kiếm đọc được cả hai. Nút quả địa cầu có mũi tên dùng thẻ `details` sẵn có của trình duyệt, tắt JavaScript vẫn bấm được. Bài báo, tài liệu khai một lần, hiện ở cả hai.
+
 ## 10. Cần nhóm bổ sung
 
 Không chặn việc bắt đầu. Chỗ thiếu ghi "cần bổ sung" trong bản xem thử và phải điền xong hoặc bỏ đi trước khi đăng. Riêng địa chỉ web được để trống, vì đăng lần đầu xong mới có.

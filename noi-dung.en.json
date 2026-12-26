@@ -1,0 +1,173 @@
+{
+  "trang": {
+    "tieuDe": "MD AUTOBOT, a research team building an autonomous mobile robot",
+    "moTa": "The MD AUTOBOT student team is developing MD BOT V1, a robot that carries goods around a warehouse on its own. Turn the 3D robot and try the mini warehouse on this page.",
+    "diaChi": "https://md-autobot.onrender.com"
+  },
+  "moDau": {
+    "tieuDe": "A robot that finds\nits own way around\nthe warehouse",
+    "loiDan": "MD BOT V1 is an autonomous mobile robot (AMR) that the MD AUTOBOT team is developing to move goods in a warehouse.",
+    "trangThai": "Research in progress, 2026–2027"
+  },
+  "viSao": {
+    "tieuDe": "Small warehouses need robots too",
+    "doan": [
+      "Autonomous robots are still out of reach for small and medium warehouses: they cost a lot, and the floor has to be rebuilt for them.",
+      "Our team is working towards a reasonably priced robot that sees its own way, with no guide lines fixed to the floor."
+    ]
+  },
+  "robot": {
+    "tieuDe": "Inside MD BOT V1",
+    "ghiChu": "Illustrative model, built from the team's drawings.",
+    "linhKien": [
+      {
+        "ma": "pi",
+        "ten": "Raspberry Pi 4, 4 GB",
+        "congDung": "Main computer."
+      },
+      {
+        "ma": "stm",
+        "ten": "STM32F103C8T6",
+        "congDung": "Microcontroller that commands the motion system."
+      },
+      {
+        "ma": "lidar",
+        "ten": "RPLIDAR A1M8",
+        "congDung": "Sensor that scans 360° around the robot."
+      },
+      {
+        "ma": "camera",
+        "ten": "Logitech 720p webcam",
+        "congDung": "Camera, planned for recognising objects and QR codes."
+      },
+      {
+        "ma": "driver",
+        "ten": "Ruwin RM570",
+        "congDung": "Motor driver board."
+      },
+      {
+        "ma": "motor",
+        "ten": "RW57STH56-3004A",
+        "congDung": "Stepper motor that turns the wheels."
+      }
+    ]
+  },
+  "chucNang": {
+    "tieuDe": "Four things the robot must do by itself",
+    "muc": [
+      {
+        "ma": "dinh-vi",
+        "ten": "Know where it is",
+        "moTa": "Locates itself in the warehouse as it moves."
+      },
+      {
+        "ma": "quet",
+        "ten": "Map the warehouse",
+        "moTa": "Scans its surroundings and turns them into a map."
+      },
+      {
+        "ma": "duong",
+        "ten": "Find a path and avoid obstacles",
+        "moTa": "Chooses a route and changes it when something is in the way."
+      },
+      {
+        "ma": "cho",
+        "ten": "Deliver the goods",
+        "moTa": "Lifts a shelf and takes it to the delivery point."
+      }
+    ]
+  },
+  "kho": {
+    "tieuDe": "One warehouse, many robots"
+  },
+  "huongPhatTrien": {
+    "tieuDe": "After the first version",
+    "muc": [
+      {
+        "ten": "Robots working together",
+        "moTa": "Sharing tasks and giving way to each other in one warehouse."
+      },
+      {
+        "ten": "Deep reinforcement learning",
+        "moTa": "Studying how a robot can learn to arrange goods."
+      },
+      {
+        "ten": "Returning to charge",
+        "moTa": "Going back to the charging station when the battery runs low."
+      }
+    ]
+  },
+  "loTrinh": {
+    "tieuDe": "Seven months, five stages",
+    "muc": [
+      {
+        "ten": "Overview",
+        "moTa": "Studying AMR robots and the problem of arranging goods."
+      },
+      {
+        "ten": "Control and data processing",
+        "moTa": "Building the control software and the processing of sensor data."
+      },
+      {
+        "ten": "Robot and charging station design",
+        "moTa": "Designing the mechanics, the electronics and the charging station."
+      },
+      {
+        "ten": "Simulation",
+        "moTa": "Running everything in a simulated environment first."
+      },
+      {
+        "ten": "Testing and evaluation",
+        "moTa": "Testing on the real robot, measuring and evaluating the results."
+      }
+    ]
+  },
+  "nhom": {
+    "tieuDe": "The MD AUTOBOT team",
+    "loiDan": "Students of class 24DT1, Department of Electronics and Telecommunications.",
+    "thanhVien": [
+      {
+        "ten": "Đỗ Tiến Sang",
+        "vaiTro": "Project leader",
+        "anh": "tien-sang.jpg"
+      },
+      {
+        "ten": "Nguyễn Đình Anh Quân",
+        "vaiTro": "Member",
+        "anh": "anh-quan.jpg"
+      },
+      {
+        "ten": "Nguyễn Xuân Lâm",
+        "vaiTro": "Member",
+        "anh": ""
+      },
+      {
+        "ten": "Nguyễn Trung Quân",
+        "vaiTro": "Member",
+        "anh": ""
+      }
+    ],
+    "huongDan": {
+      "ten": "Phạm Văn Phát, MSc",
+      "vaiTro": "Supervisor",
+      "anh": ""
+    }
+  },
+  "xemThem": {
+    "tieuDe": "More about the project",
+    "loiDan": "Articles, documents and links about the team's AMR robot.",
+    "muc": []
+  },
+  "lienHe": {
+    "tieuDe": "Talk to the team",
+    "loiDan": "We are happy to talk with lecturers, companies and students who are interested.",
+    "donVi": [
+      "Faculty of Electrical and Electronic Engineering",
+      "University of Technology and Education, The University of Danang"
+    ]
+  },
+  "xacNhanTruocKhiDang": {
+    "banVeRobotLaCuaNhom": true,
+    "moiNguoiDongYDuaTenVaAnh": true
+  }
+}

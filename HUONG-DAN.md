@@ -22,6 +22,12 @@ Không cần biết lập trình. Gần như mọi chữ trên trang nằm trong
 
 Chỗ nào để trống `""` thì bản xem thử ghi "cần bổ sung", và lệnh đăng sẽ dừng. Nếu không muốn có vai trò của một người hoặc email của nhóm, xóa hẳn phần `"vaiTro": ""` hoặc `"email": ""` cùng dấu phẩy đi kèm. Ảnh (`anh`) và địa chỉ web (`diaChi`) thì được để trống.
 
+## Sửa bản tiếng Anh
+
+Trang có hai thứ tiếng, đổi bằng nút quả địa cầu **Ngôn ngữ** ở góc phải. Chữ tiếng Anh nằm riêng trong `noi-dung.en.json`, các mục xếp giống hệt `noi-dung.json` và sửa cùng một cách. Hai file không tự dịch cho nhau: sửa một câu tiếng Việt thì nhớ sửa câu tương ứng bên tiếng Anh.
+
+Bài báo, tài liệu chỉ cần thêm một lần vào `noi-dung.json`, cả hai thứ tiếng đều hiện. Tên các nút và mục trên menu nằm trong `src/ngon-ngu.mjs`.
+
 ## Thêm ảnh thành viên
 
 1. Chép ảnh vào thư mục `anh`, đặt tên không dấu, ví dụ `xuan-lam.jpg`.
