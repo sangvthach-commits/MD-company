@@ -107,11 +107,9 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,4.4vw,4.4rem);line-height:1.1;let
 .ve-sau .qua{left:-4.5rem;top:50%}
 
 /* 2. Vì sao */
-.vi-sao .khuon{display:grid;grid-template-columns:7fr 1fr 4fr;row-gap:2.4rem}
-.vi-sao h2,.lon{grid-column:1}
+.vi-sao .khuon{display:grid;row-gap:2.4rem}
 .lon{font-size:clamp(1.2rem,1.75vw,1.55rem);line-height:1.6;max-width:44rem}
 .lon p+p{margin-top:1.1em}
-.mat-san{grid-column:3;grid-row:2;align-self:end;color:var(--phu)}
 
 .dau-muc{max-width:42rem}
 .dau-muc h2+p{margin-top:1.1rem;font-size:1.125rem;color:var(--phu)}
@@ -211,8 +209,6 @@ footer .khuon{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:center;f
 .phan-robot .khuon{grid-template-columns:minmax(0,1fr)}
 .phan-viec .qua{left:calc(var(--le) + (100% - 2*var(--le) - 4.5rem)*5/11 + 2.25rem)}
 .ve-sau .qua{left:calc(var(--le)/-2)}
-.vi-sao .khuon{grid-template-columns:minmax(0,1fr)}
-.mat-san{grid-column:1;grid-row:auto;max-width:34rem}
 .viec{gap:3.5rem 4.5rem}
 }
 /* Máy tính: mỗi phần nằm gọn trong một màn hình. --cao là phần màn hình còn lại dưới thanh đầu trang, --dem là khoảng đệm trên dưới */
@@ -263,7 +259,6 @@ h2{font-size:clamp(1.9rem,min(3.9vw,5.8svh),3.4rem)}
 #kho-khung{display:grid;grid-template:"dau san" auto "bang san" 1fr/minmax(0,1fr) min(100% - 28.5rem,(var(--cao) - 11.4rem)*2.2);gap:.8rem 2.5rem;margin:0 0 .5rem}
 .kho-dau{grid-area:dau}
 .kho-san{grid-area:san}
-.kho-dau .dau-muc p{font-size:1rem;line-height:1.55}
 .dieu-khien .nut{padding:.5rem .9rem;min-height:2.5rem;font-size:.95rem}
 .so-lieu{margin:.8rem 0 0;gap:.2rem 1.1rem;font-size:.9rem}
 .so-lieu b{font-size:1.25rem}

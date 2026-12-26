@@ -62,25 +62,24 @@ export function taoTrang(n, { css, js, anh, xemThu, bam }) {
 </div></section>
 
 <section class="vi-sao"><div class="khuon"><h2 data-ke>${t(n.viSao.tieuDe)}</h2>
-<div class="lon" data-ke>${n.viSao.doan.map((d) => `<p>${t(d)}</p>`).join('')}</div>
-<div class="mat-san" data-ke><p>${t(n.matSan.cau)}</p></div></div></section>
+<div class="lon" data-ke>${n.viSao.doan.map((d) => `<p>${t(d)}</p>`).join('')}</div></div></section>
 
-<section class="phan-robot" id="robot"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.robot.tieuDe)}</h2><p>${t(n.robot.loiDan)}</p></div>
+<section class="phan-robot" id="robot"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.robot.tieuDe)}</h2></div>
 <div class="robot3d" id="robot-trong" data-san="" data-ke="hop"><img src="${bam.robotTrong}" ${coAnh(bam.robotTrongNho, bam.robotTrong)} width="1000" height="800" alt="Robot MD BOT V1 đứng dưới gầm một chiếc kệ có thùng hàng" loading="lazy"></div>${QUA}
 <div class="bang" data-ke="hop"><ul>${n.robot.linhKien.map((l) => `<li><button type="button" data-ma="${t(l.ma)}" data-chi="${t(l.ma)}"><span class="ten">${t(l.ten)}</span><span>${t(l.congDung)}</span></button></li>`).join('')}</ul>
 <p class="ghi-chu">${t(n.robot.ghiChu)}</p></div></div></section>
 
-<section class="phan-viec"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.chucNang.tieuDe)}</h2><p>${t(n.chucNang.loiDan)}</p></div>
+<section class="phan-viec"><div class="khuon"><div class="dau-muc" data-ke><h2>${t(n.chucNang.tieuDe)}</h2></div>
 ${QUA}<ul class="viec">${n.chucNang.muc.map((m) => `<li data-ke="hop">${hinhChucNang(m.ma)}<h3>${t(m.ten)}</h3><p>${t(m.moTa)}</p></li>`).join('')}</ul></div></section>
 
 <section class="phan-kho" id="kho"><div class="khuon">
-<div id="kho-khung" data-ke="hop"><div class="kho-dau"><div class="dau-muc" data-ke><h2>${t(n.kho.tieuDe)}</h2><p>${t(n.kho.loiDan)}</p></div>
+<div id="kho-khung" data-ke="hop"><div class="kho-dau"><div class="dau-muc" data-ke><h2>${t(n.kho.tieuDe)}</h2></div>
 <p class="so-lieu"><span><b>0</b> robot đang chạy</span><span><b>0</b> đang chở kệ</span><span><b>0</b> kệ đã giao</span></p></div>
 <div class="kho-san"><div class="dieu-khien"><span id="so-robot">Số robot</span><div class="nhom-nut" role="group" aria-labelledby="so-robot">${[2, 5, 8].map((n) => `<button class="nut" data-so="${n}" aria-pressed="${n === 5}" disabled>${n}</button>`).join('')}</div>
 <button class="nut" data-chay disabled>Tạm dừng</button><button class="nut" data-duong aria-pressed="true" disabled>Đường đi</button><button class="nut" data-lai disabled>Làm lại</button></div>
 <p class="he-thong"><b>Hệ thống</b> <span>Đơn chờ giao</span> <span class="don-cho"></span></p>
 <canvas class="san-kho" tabindex="0" role="application" aria-label="Sơ đồ kho nhiều robot. Dùng phím mũi tên để chọn ô, Enter để gọi kệ hoặc đặt, bỏ vật cản."></canvas>
-<p class="tin" role="status">Chạm vào một kệ để gọi robot tới lấy, hoặc chạm vào lối đi để đặt vật cản.</p></div>
+<p class="tin" role="status"></p></div>
 <ol class="bang-lenh" aria-label="Lệnh của từng robot">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<li><b>${i}</b><span>Chưa có lệnh</span><span>Đang ở ô sạc</span></li>`).join('')}</ol>
 <noscript><p>Hãy bật JavaScript trong trình duyệt để chơi thử phần này.</p></noscript></div>
 ${QUA}</div></section>

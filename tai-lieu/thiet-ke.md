@@ -53,7 +53,7 @@ Mỗi cách được đóng gói thử và đo dung lượng sau khi nén (brotl
 
 - Các khối nội dung đóng vai kệ hàng. Robot nhỏ nhìn từ trên xuống đi từ màn hình đầu tới "bến" ở phần Liên hệ khi người xem cuộn trang.
 - Đường đi được tính thật bằng thuật toán A* trên bố cục đang hiện, nên mỗi cỡ màn hình có một đường khác nhau. Đổi cỡ cửa sổ thì tính lại.
-- Có dòng chữ nói rõ đây là minh họa chạy trong trình duyệt, không phải phần mềm của robot thật.
+- Dòng chữ giải thích robot nhỏ chỉ là minh họa đã bỏ theo ý nhóm (26/12/2026).
 - Chỉ có một điểm nhấn này. Mọi thứ xung quanh giữ yên: không thẻ bo góc đổ bóng, không dải màu chuyển, không hiệu ứng trồi lên khi cuộn.
 
 **Màu.** Nền trắng `#FFFFFF`, xám sàn `#F3F5F8`, chữ `#0A1A33`, chữ phụ `#48566E`, nét `#D3DAE6`, xanh logo `#0047B3`. Màn hình đầu và phần Liên hệ là mặt sàn màu xanh logo, phần giữa nền trắng.
@@ -115,6 +115,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - Chạm vào kệ để gọi robot tới lấy. Chạm vào lối đi để đặt hoặc bỏ vật cản, các robot tính lại đường.
 - Có nút tạm dừng. Ngừng vẽ khi cuộn đi chỗ khác. Máy đặt "giảm chuyển động" thì kho đứng yên tới khi bấm Chạy.
 - Dòng ghi chú "đây là mô phỏng" dưới kho đã bỏ theo ý nhóm (26/12/2026).
+- Câu dẫn dưới tiêu đề của phần robot, chức năng, kho và dòng "Chạm vào một kệ..." cũng đã bỏ (26/12/2026). Dưới bản đồ chỉ còn câu báo kết quả sau khi bấm.
 
 ## 6. Mục tiêu tối ưu, đo được
 

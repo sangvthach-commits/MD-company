@@ -16,12 +16,8 @@
       "Nhóm hướng tới một robot có chi phí hợp lý, tự nhìn đường mà đi, không cần dán vạch dẫn cố định trên sàn."
     ]
   },
-  "matSan": {
-    "cau": "Robot nhỏ đang chạy trên trang này cũng tự tìm đường: nó coi mỗi khối chữ là một kệ hàng và tính lối đi giữa các kệ. Đây là minh họa trên trình duyệt, không phải phần mềm của robot thật."
-  },
   "robot": {
     "tieuDe": "Bên trong MD BOT V1",
-    "loiDan": "Robot chui vào gầm kệ, nâng cả kệ lên rồi chở đi. Chạm vào tên linh kiện để xem nó nằm ở đâu, kéo robot để xoay.",
     "ghiChu": "Mô hình minh họa, dựng theo bản vẽ của nhóm.",
     "linhKien": [
       { "ma": "pi", "ten": "Raspberry Pi 4, 4 GB", "congDung": "Bộ xử lý chính." },
@@ -34,7 +30,6 @@
   },
   "chucNang": {
     "tieuDe": "Bốn việc robot cần tự làm được",
-    "loiDan": "Đây là mục tiêu của đề tài, nhóm đang phát triển từng phần.",
     "muc": [
       { "ma": "dinh-vi", "ten": "Biết mình đang ở đâu", "moTa": "Tự định vị trong kho khi di chuyển." },
       { "ma": "quet", "ten": "Vẽ được sơ đồ kho", "moTa": "Quét xung quanh rồi dựng thành bản đồ." },
@@ -43,8 +38,7 @@
     ]
   },
   "kho": {
-    "tieuDe": "Một kho, nhiều robot",
-    "loiDan": "Hệ thống gửi lệnh cho robot đang rảnh: lấy kệ nào, giao tới trạm nào. Robot tới đúng kệ đó, nâng cả kệ mang tới trạm, rồi trả về chỗ cũ. Các robot tự nhường đường để không chạm nhau."
+    "tieuDe": "Một kho, nhiều robot"
   },
   "huongPhatTrien": {
     "tieuDe": "Sau phiên bản đầu tiên",

@@ -27,11 +27,16 @@ test('mọi chữ trong nội dung đều có trên trang khi chưa chạy JavaS
   for (const g of goc.huongPhatTrien.muc) thay(g.ten);
   assert.ok(!h.includes('Mô phỏng trên trình duyệt'), 'đã bỏ dòng ghi chú dưới kho');
 });
+test('phần robot, chức năng và kho chỉ có tiêu đề, không có câu dẫn', () => {
+  const h = tao();
+  for (const m of ['robot', 'chucNang', 'kho']) { assert.equal(goc[m].loiDan, undefined); assert.ok(h.includes(`<h2>${goc[m].tieuDe}</h2></div>`), m); }
+  for (const c of ['Robot chui vào gầm kệ', 'Đây là mục tiêu của đề tài', 'Hệ thống gửi lệnh', 'Chạm vào một kệ', 'undefined']) assert.ok(!h.includes(c), c);
+});
 test('kho mini có sẵn nút, dòng trạng thái và khung vẽ, để trang không nhảy khi mã tải xong', () => {
   const kho = tao().split('id="kho-khung"')[1].split('</section>')[0];
   assert.match(kho, /<canvas class="san-kho"/);
   assert.equal(kho.match(/<button[^>]* disabled/g)?.length, 6);
-  assert.match(kho, /role="status">Chạm vào một kệ/);
+  assert.match(kho, /<p class="tin" role="status"><\/p>/, 'chỗ báo kết quả để trống tới khi người xem bấm');
   assert.equal(kho.match(/<li/g)?.length, 8, 'bảng lệnh có sẵn một dòng cho mỗi robot');
   assert.match(kho, /class="don-cho"/);
   const [dau, san] = kho.split('class="kho-san"');
@@ -49,7 +54,7 @@ test('mỗi linh kiện là một nút để chỉ lên robot, đủ tên và c�
   const h = tao();
   for (const l of goc.robot.linhKien) assert.match(h, new RegExp(`<button[^>]*data-ma="${l.ma}" data-chi="${l.ma}"[^>]*><span[^>]*>[^<]+</span><span[^>]*>[^<]+</span></button>`));
 });
-test('nói rõ robot nhỏ trên trang chỉ là minh họa', () => { const h = tao(); assert.ok(h.includes(goc.matSan.cau)); });
+test('phần vì sao không còn dòng ghi chú về robot nhỏ', () => { assert.equal(goc.matSan, undefined); assert.doesNotMatch(tao(), /mat-san|Robot nhỏ đang chạy|không phải phần mềm của robot thật/); });
 test('không tải gì từ nơi khác', () => assert.equal(dem(tao(), /(?:src|href)="(?:https?:)?\/\//g), 0));
 test('id không trùng nhau', () => { const id = [...tao().matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(id).size, id.length); });
 test('ký tự đặc biệt trong nội dung không phá trang', () => {
