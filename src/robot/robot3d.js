@@ -3,6 +3,7 @@ import { DIEM } from './bo-phan.js';
 import { DAU, doNet, GAN, gioiHan, gocGan, GOC_MO, laBam, mayQuay, GOC_TRUOC, muiTen, tienToi, trungGi, viecKe } from './canh.js';
 import { chieu } from './ma-tran.js';
 import { taoToanMan } from './toan-man.js';
+import { taoTuQuay } from './tu-quay.js';
 
 const NHAN = ['Nhấn Enter để phóng to toàn màn hình.', 'Nhấn Enter để mở hoặc đóng vỏ, phím cách để nâng hoặc hạ thùng hàng. Nhấn Esc để đóng.']
   .map((viec) => `Mô hình 3D robot MD BOT V1. ${viec} Dùng phím mũi tên để xoay.`);
@@ -36,15 +37,15 @@ async function veTaiCho(tranh, bao) {
   return (canh) => { if (ve(canh) && canh.bao) bao('hien'); };
 }
 
-// Robot chỉ chuyển động khi người xem tự bấm, nên máy tắt hiệu ứng vẫn thấy chuyển động (ý của nhóm).
+// Máy tắt hiệu ứng vẫn thấy robot chuyển động (ý của nhóm).
 export function gan(khung) {
   const vung = khung.closest('section');
   let lam = khung.dataset.san;
   const gio = { ...DAU, nang: +(lam === 'nang'), mo: +(lam === 'mo'), gan: 0, x: 0, y: 0, z: 0, a: 1, b: 1, c: 1, tam: 1 }, dich0 = { ...gio };
-  let tranh = taoTranh(), guiVe, xin = 0, luc = 0, rong = 1, dai = 1, chon = '', goc, gocDong, daVe; // goc: góc nhìn trước khi phóng to linh kiện, gocDong: trước khi mở vỏ
+  let tranh = taoTranh(), guiVe, xin = 0, luc = 0, rong = 1, dai = 1, chon = '', goc, gocDong, daVe, keo, an, trung; // goc: góc nhìn trước khi phóng to linh kiện, gocDong: trước khi mở vỏ
 
   // hiện mô hình khi đã có cả phần vẽ lẫn kích thước khung
-  const hien = () => { if (guiVe && rong > 1) ve(); };
+  const hien = () => { if (guiVe && rong > 1) { ve(); if (quay?.dang()) chay(); } };
   const bao = (tin) => {
     if (tin === 'hien') { vung.classList.add('co-3d'); daVe?.(); daVe = null; }
     else if (tin === 'mat') { cancelAnimationFrame(xin); xin = 0; vung.classList.remove('co-3d'); }
@@ -52,6 +53,7 @@ export function gan(khung) {
   };
 
   const doiCanh = (viec) => {
+    quay?.cham();
     dat(viec);
     Object.assign(dich0, toan.dangMo() ? GOC_TRUOC : DAU);
     dich0.xoay = gocGan(gio.xoay, dich0.xoay);
@@ -64,6 +66,7 @@ export function gan(khung) {
     khiMo: () => doiCanh(''),
     khiDong: () => doiCanh(khung.dataset.san),
   });
+  const quay = 'quay' in khung.dataset ? taoTuQuay(() => !!keo || toan.dangMo(), () => chay()) : null;
   const diem = Object.keys(DIEM).map((ma) => {
     const n = document.createElement('button'), [t, d] = document.querySelectorAll(`[data-ma="${ma}"] > *`);
     n.className = 'diem'; n.type = 'button';
@@ -115,8 +118,9 @@ export function gan(khung) {
 
   function buoc(t) {
     const dt = luc ? Math.min((t - luc) / 1000, .1) : 1 / 60;
-    let con = false;
+    let con = !!quay?.dang();
     luc = t;
+    if (con) dich0.xoay += quay.buoc(dt);
     for (const k in gio) {
       gio[k] = tienToi(gio[k], dich0[k], dt);
       con ||= gio[k] !== dich0[k];
@@ -159,10 +163,10 @@ export function gan(khung) {
     const { left, top, width, height } = tranh.getBoundingClientRect();
     return trungGi(gio, rong / dai, [2 * (e.clientX - left) / width - 1, 1 - 2 * (e.clientY - top) / height]);
   };
-  let keo, an, trung;
   const ganTay = () => {
     tranh.onpointerdown = (e) => {
       if (e.button) return;
+      quay?.cham();
       trung = toan.dangMo() ? cham(e) : '';
       if (toan.dangMo() && !trung) return; // ấn ra ngoài mô hình thì không bấm, không xoay
       keo = an = [e.clientX, e.clientY]; tranh.setPointerCapture(e.pointerId);
@@ -174,13 +178,14 @@ export function gan(khung) {
       xoayThem((keo[0] - e.clientX) * .009, e.pointerType === 'mouse' || toan.dangMo() ? (e.clientY - keo[1]) * .005 : 0);
       keo = [e.clientX, e.clientY];
     };
-    tranh.onpointerup = () => { if (an) bam(trung); keo = an = null; };
-    tranh.onpointercancel = () => { keo = an = null; };
+    tranh.onpointerup = () => { if (an) bam(trung); keo = an = null; quay?.cham(); };
+    tranh.onpointercancel = () => { keo = an = null; quay?.cham(); };
     tranh.onkeydown = (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) bam(e.key === ' ' ? 'thung' : 'than'); return; }
       const d = { ArrowLeft: [.25, 0], ArrowRight: [-.25, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
       if (!d) return;
       e.preventDefault();
+      quay?.cham();
       xoayThem(...d);
     };
   };
@@ -194,6 +199,7 @@ export function gan(khung) {
     hien();
   }
   new ResizeObserver(doKhung).observe(khung);
+  if (quay) new IntersectionObserver((ds) => quay.thay(ds.at(-1).isIntersecting)).observe(khung);
 
   const nen = typeof __THO__ === 'string' && window.Worker && tranh.transferControlToOffscreen;
   const batDau = nen ? veNen(tranh, bao).catch(() => {
@@ -202,5 +208,5 @@ export function gan(khung) {
     tranh.replaceWith(moi); tranh = moi; ganTay();
     return veTaiCho(tranh, bao);
   }) : veTaiCho(tranh, bao);
-  return batDau.then((f) => { guiVe = f; hien(); });
+  return batDau.then((f) => { guiVe = f; hien(); quay?.cham(); });
 }

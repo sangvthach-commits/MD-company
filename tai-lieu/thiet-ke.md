@@ -96,6 +96,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - Hình khối tạo bằng code, không tải file mô hình hay ảnh bề mặt.
 - Robot tải sau khi chữ đã hiện, trong lúc chờ có hình tĩnh y hệt. Kho mini chỉ tải khi cuộn gần tới.
 - Chỉ vẽ khi có chuyển động. Đứng yên hoặc cuộn qua thì dừng hẳn.
+- Robot ở trang chủ tự xoay chậm (khoảng 31 giây một vòng). Người xem chạm vào hoặc mở toàn màn hình thì dừng ngay, để yên 2,5 giây mới xoay tiếp. Đổi tốc độ ở `src/robot/tu-quay.js`.
 - Giới hạn độ nét trên màn hình quá sắc nét.
 - Máy không hỗ trợ 3D thì giữ hình tĩnh.
 
@@ -128,7 +129,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 | Nội dung chính hiện ra (điện thoại, mạng chậm giả lập) | Dưới 2 giây |
 | Trang bị xô lệch khi tải | Gần như không (CLS dưới 0,02) |
 | Thời gian vẽ một hình 3D | Dưới 8 ms trên máy đã thử, 16,7 ms là đủ 60 hình/giây |
-| Khi robot đứng yên | 0 hình vẽ thêm |
+| Khi robot đứng yên hoặc đã cuộn qua | 0 hình vẽ thêm |
 | Kích thước màn hình | Không vỡ ở 390, 768 và 1280 px |
 
 **Số đo của bản nháp robot**
@@ -138,7 +139,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - **Chưa đo trên điện thoại thật.** Phải làm trước khi đăng.
 
 **Ngoài tốc độ**
-- Dễ tiếp cận: đủ tương phản, dùng được bằng bàn phím, có mô tả cho trình đọc màn hình, tôn trọng cài đặt giảm chuyển động (trừ robot 3D: nó chỉ chuyển động khi người xem tự bấm).
+- Dễ tiếp cận: đủ tương phản, dùng được bằng bàn phím, có mô tả cho trình đọc màn hình, tôn trọng cài đặt giảm chuyển động (trừ robot 3D: luôn chuyển động, theo ý của nhóm).
 - Tìm kiếm và chia sẻ: tiêu đề, mô tả và ảnh xem trước khi gửi link qua Zalo, Facebook.
 - An toàn: không thu thập dữ liệu người xem, không nhúng mã của bên thứ ba.
 - Mỗi lần dựng trang tự kiểm tra dung lượng và link hỏng. Vượt mức thì báo lỗi.
