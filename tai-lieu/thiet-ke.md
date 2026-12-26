@@ -96,7 +96,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - Hình khối tạo bằng code, không tải file mô hình hay ảnh bề mặt.
 - Robot tải sau khi chữ đã hiện, trong lúc chờ có hình tĩnh y hệt. Kho mini chỉ tải khi cuộn gần tới.
 - Chỉ vẽ khi có chuyển động. Đứng yên hoặc cuộn qua thì dừng hẳn.
-- Robot ở trang chủ tự xoay chậm (khoảng 31 giây một vòng). Người xem chạm vào hoặc mở toàn màn hình thì dừng ngay, để yên 2,5 giây mới xoay tiếp. Đổi tốc độ ở `src/robot/tu-quay.js`.
+- Robot ở trang chủ tự xoay chậm (khoảng 31 giây một vòng). Mở toàn màn hình cũng xoay. Người xem chạm vào hoặc mở vỏ thì dừng ngay, để yên 2,5 giây (và đã đóng vỏ) mới xoay tiếp. Đổi tốc độ ở `src/robot/tu-quay.js`.
 - Giới hạn độ nét trên màn hình quá sắc nét.
 - Máy không hỗ trợ 3D thì giữ hình tĩnh.
 

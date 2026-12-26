@@ -66,7 +66,7 @@ export function gan(khung) {
     khiMo: () => doiCanh(''),
     khiDong: () => doiCanh(khung.dataset.san),
   });
-  const quay = 'quay' in khung.dataset ? taoTuQuay(() => !!keo || toan.dangMo(), () => chay()) : null;
+  const quay = 'quay' in khung.dataset ? taoTuQuay(() => !!keo || lam === 'mo', () => chay()) : null;
   const diem = Object.keys(DIEM).map((ma) => {
     const n = document.createElement('button'), [t, d] = document.querySelectorAll(`[data-ma="${ma}"] > *`);
     n.className = 'diem'; n.type = 'button';
@@ -166,9 +166,9 @@ export function gan(khung) {
   const ganTay = () => {
     tranh.onpointerdown = (e) => {
       if (e.button) return;
-      quay?.cham();
       trung = toan.dangMo() ? cham(e) : '';
       if (toan.dangMo() && !trung) return; // ấn ra ngoài mô hình thì không bấm, không xoay
+      quay?.cham();
       keo = an = [e.clientX, e.clientY]; tranh.setPointerCapture(e.pointerId);
     };
     tranh.onpointermove = (e) => {
@@ -181,7 +181,7 @@ export function gan(khung) {
     tranh.onpointerup = () => { if (an) bam(trung); keo = an = null; quay?.cham(); };
     tranh.onpointercancel = () => { keo = an = null; quay?.cham(); };
     tranh.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) bam(e.key === ' ' ? 'thung' : 'than'); return; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); quay?.cham(); if (!e.repeat) bam(e.key === ' ' ? 'thung' : 'than'); return; }
       const d = { ArrowLeft: [.25, 0], ArrowRight: [-.25, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
       if (!d) return;
       e.preventDefault();
@@ -208,5 +208,5 @@ export function gan(khung) {
     tranh.replaceWith(moi); tranh = moi; ganTay();
     return veTaiCho(tranh, bao);
   }) : veTaiCho(tranh, bao);
-  return batDau.then((f) => { guiVe = f; hien(); quay?.cham(); });
+  return batDau.then((f) => { guiVe = f; hien(); });
 }

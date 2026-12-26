@@ -18,6 +18,12 @@ test('robot trang chủ tự xoay chậm: một vòng mất từ 25 tới 60 gi�
   assert.ok(vong >= 25 && vong <= 60, `${vong} giây`);
 });
 
+test('mở trang là robot xoay ngay, không phải đợi', () => {
+  const q = taoTuQuay(() => false, () => {});
+  q.thay(true);
+  assert.ok(q.dang());
+});
+
 test('người xem chạm vào thì dừng xoay ngay, để yên một lúc mới xoay lại', (t) => {
   const s = dung(t);
   s.q.cham();
@@ -29,7 +35,7 @@ test('người xem chạm vào thì dừng xoay ngay, để yên một lúc mớ
   assert.ok(s.q.dang() && s.chay > truoc);
 });
 
-test('đang giữ tay hoặc đang mở toàn màn hình thì không tự xoay dù đã hết giờ nghỉ', (t) => {
+test('đang giữ tay hoặc đang mở vỏ thì không tự xoay dù đã hết giờ nghỉ', (t) => {
   const s = dung(t);
   s.ban = true; s.q.cham(); const truoc = s.chay; s.qua(NGHI * 5);
   assert.equal(s.q.buoc(1), 0);
