@@ -138,7 +138,7 @@ Danh sách này cũng có dạng chữ thường ngay bên dưới, để ai kh�
 - **Chưa đo trên điện thoại thật.** Phải làm trước khi đăng.
 
 **Ngoài tốc độ**
-- Dễ tiếp cận: đủ tương phản, dùng được bằng bàn phím, có mô tả cho trình đọc màn hình, tôn trọng cài đặt giảm chuyển động.
+- Dễ tiếp cận: đủ tương phản, dùng được bằng bàn phím, có mô tả cho trình đọc màn hình, tôn trọng cài đặt giảm chuyển động (trừ robot 3D: nó chỉ chuyển động khi người xem tự bấm).
 - Tìm kiếm và chia sẻ: tiêu đề, mô tả và ảnh xem trước khi gửi link qua Zalo, Facebook.
 - An toàn: không thu thập dữ liệu người xem, không nhúng mã của bên thứ ba.
 - Mỗi lần dựng trang tự kiểm tra dung lượng và link hỏng. Vượt mức thì báo lỗi.

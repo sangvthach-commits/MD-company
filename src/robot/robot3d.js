@@ -36,9 +36,9 @@ async function veTaiCho(tranh, bao) {
   return (canh) => { if (ve(canh) && canh.bao) bao('hien'); };
 }
 
+// Robot chỉ chuyển động khi người xem tự bấm, nên máy tắt hiệu ứng vẫn thấy chuyển động (ý của nhóm).
 export function gan(khung) {
   const vung = khung.closest('section');
-  const it = matchMedia('(prefers-reduced-motion: reduce)');
   let lam = khung.dataset.san;
   const gio = { ...DAU, nang: +(lam === 'nang'), mo: +(lam === 'mo'), gan: 0, x: 0, y: 0, z: 0, a: 1, b: 1, c: 1, tam: 1 }, dich0 = { ...gio };
   let tranh = taoTranh(), guiVe, xin = 0, luc = 0, rong = 1, dai = 1, chon = '', goc, gocDong, daVe; // goc: góc nhìn trước khi phóng to linh kiện, gocDong: trước khi mở vỏ
@@ -118,7 +118,7 @@ export function gan(khung) {
     let con = false;
     luc = t;
     for (const k in gio) {
-      gio[k] = it.matches ? dich0[k] : tienToi(gio[k], dich0[k], dt);
+      gio[k] = tienToi(gio[k], dich0[k], dt);
       con ||= gio[k] !== dich0[k];
     }
     ve();

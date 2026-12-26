@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chieu, dich, nhan, nhin, phoiCanh, xoayZ } from '../src/robot/ma-tran.js';
@@ -206,4 +207,11 @@ test('vừa phóng to: nhìn thẳng mặt trước, hơi từ trên xuống', (
   // Số đo từ ảnh nhóm gửi: mặt bàn dẹt, sâu bằng 4,9% chiều rộng
   const [t, sau] = [2.7, -2.7].map((z) => chieu(V, [4.3, 3.4, z])), det = (sau[1] - t[1]) / (2 * t[0] * 1.6);
   assert.ok(Math.abs(det - .049) < .006, `mặt bàn sâu ${det}`);
+});
+
+test('bấm vào robot thì luôn thấy chuyển động, kể cả khi máy tắt hiệu ứng', () => {
+  for (const f of ['robot3d.js', 'toan-man.js']) {
+    const ma = readFileSync(new URL(`../src/robot/${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(ma, /reduced-motion|it\.matches/, f);
+  }
 });

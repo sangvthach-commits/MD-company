@@ -1,5 +1,5 @@
 // Phóng robot ra kín màn hình. <dialog> lo khoá nền và phím Esc, View Transitions lo chuyển cảnh;
-// trình duyệt không có View Transitions, hoặc người xem chọn giảm chuyển động, thì đổi cảnh ngay.
+// trình duyệt không có View Transitions thì đổi cảnh ngay.
 export function taoToanMan(khung, { veXong, khiMo, khiDong }) {
   const goc = document.documentElement, hop = document.createElement('dialog');
   const nut = document.createElement('button');
@@ -15,7 +15,7 @@ export function taoToanMan(khung, { veXong, khiMo, khiDong }) {
     const r = (cho?.isConnected ? cho : khung).getBoundingClientRect();
     goc.style.setProperty('--x', `${r.left + r.width / 2}px`);
     goc.style.setProperty('--y', `${r.top + r.height / 2}px`);
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { viec(); veXong(); return; }
+    if (!document.startViewTransition) { viec(); veXong(); return; }
     goc.dataset.canh = huong;
     khung.style.viewTransitionName = 'robot';
     const nay = canh = document.startViewTransition(() => { viec(); return veXong(); });
